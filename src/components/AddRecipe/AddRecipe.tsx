@@ -123,14 +123,16 @@ const AddRecipe: React.FC<
   const saveChanges = () => {
     setIsConfirming(false);
 
-    editRecipe({
-      id: props.id!,//here the id is defined for sure
-      title,
-      ingridiants,
-      instructions,
-      src: src || "",
-    });
-    props.onSwitchEditing!();
+    if (props.id) {
+      editRecipe({
+        id: props.id,
+        title,
+        ingridiants,
+        instructions,
+        src: src || "",
+      });
+      props.onSwitchEditing!();
+    }
   };
 
   return (
