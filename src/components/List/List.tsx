@@ -1,4 +1,9 @@
-const List = ({ list, name }) => {
+import React from "react";
+
+const List: React.FC<{
+  list: string[];
+  name: string;
+}> = ({ list, name }) => {
   return (
     <>
       {list.map((item, index) => (

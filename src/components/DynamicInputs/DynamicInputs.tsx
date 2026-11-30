@@ -1,5 +1,11 @@
-const DynamicInputs = (props) => {
-  const inputChangeHandler = (event) => {
+import React from "react";
+
+const DynamicInputs: React.FC<{
+  setInputValuesArray: (inputs: string[]) => void;
+  inputValuesArray: string[];
+  fieldName: string;
+}> = (props) => {
+  const inputChangeHandler = (event:React.ChangeEvent<HTMLInputElement>) => {
     let newInputs = [...props.inputValuesArray];
     newInputs[parseInt(event.target.id.replace(/[^0-9]/g, ""))] =
       event.target.value;
@@ -18,7 +24,7 @@ const DynamicInputs = (props) => {
           onChange={(event) => {
             inputChangeHandler(event);
           }}
-          maxLength="100"
+          maxLength={100}
           autoFocus
         />
       ))}
@@ -28,7 +34,7 @@ const DynamicInputs = (props) => {
         onChange={(event) => {
           inputChangeHandler(event);
         }}
-        maxLength="100"
+        maxLength={100}
       />
     </>
   );

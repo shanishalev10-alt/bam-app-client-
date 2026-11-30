@@ -9,16 +9,31 @@ import ConfirmModul from "../UI/ConfirmModul/ConfirmModul";
 
 const PICTURE_TYPE = /image.*/;
 
-const AddRecipe = (props) => {
+const AddRecipe: React.FC<
+  Partial<{
+    id: string;
+    title: string;
+    instructions: string[];
+    ingridiants: string[];
+    src: string;
+    onSwitchEditing: () => void;
+  }>
+> = (props) => {
   const { addRecipe, editRecipe } = useContext(RecipesContext);
-  const [title, setTitle] = useState(props.title || "");
-  const [instructions, setInstructions] = useState(props.instructions || []);
-  const [ingridiants, setIngridiants] = useState(props.ingridiants || []);
-  const [src, setSrc] = useState(props.src || "");
-  const [error, setError] = useState();
+  const [title, setTitle] = useState<string>(props.title || "");
+  const [instructions, setInstructions] = useState<string[]>(
+    props.instructions || [],
+  );
+  const [ingridiants, setIngridiants] = useState<string[]>(
+    props.ingridiants || [],
+  );
+  const [src, setSrc] = useState<string | null>(props.src || "");
+  const [error, setError] = useState<{ title: string; text: string } | null>(
+    null,
+  );
   const [isConfirming, setIsConfirming] = useState(false);
 
-  const pictureInputRef = useRef(null);
+  const pictureInputRef = useRef<HTMLInputElement>(null);
 
   const validationTest = () => {
     //if any fields are empty
@@ -48,9 +63,11 @@ const AddRecipe = (props) => {
     return true;
   };
 
-  const uploadPictureHandler = (event) => {
-    if (event.target.files[0].type.match(PICTURE_TYPE)) {
-      return setSrc(URL.createObjectURL(event.target.files[0]));
+  const uploadPictureHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (file && file.type.match(PICTURE_TYPE)) {
+      return setSrc(URL.createObjectURL(file));
     }
 
     deletePicture();
@@ -63,21 +80,26 @@ const AddRecipe = (props) => {
 
   const deletePicture = () => {
     setSrc("");
-    pictureInputRef.current.value = null;
+
+    const inputElement = pictureInputRef.current;
+
+    if (inputElement) {
+      inputElement.value = "";
+    }
   };
 
-  const titleChangeHandler = (event) => {
+  const titleChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(event.target.value);
   };
 
-  const submitHandler = (event) => {
+  const submitHandler = (event: React.SubmitEvent) => {
     event.preventDefault();
 
     if (!validationTest()) {
       return;
     }
 
-    addRecipe({ title, ingridiants, instructions, src });
+    addRecipe({ title, ingridiants, instructions, src: src || "" });
 
     setTitle("");
     setInstructions([]);
@@ -102,13 +124,13 @@ const AddRecipe = (props) => {
     setIsConfirming(false);
 
     editRecipe({
-      id: props.id,
+      id: props.id!,//here the id is defined for sure
       title,
       ingridiants,
       instructions,
-      src,
+      src: src || "",
     });
-    props.onSwitchEditing();
+    props.onSwitchEditing!();
   };
 
   return (
@@ -140,7 +162,7 @@ const AddRecipe = (props) => {
               value={title}
               onChange={titleChangeHandler}
               name="title"
-              maxLength="50"
+              maxLength={50}
             />
           </label>
           <label className={styles["drop-zone"]}>
@@ -181,14 +203,16 @@ const AddRecipe = (props) => {
               />
             </label>
           </div>
-          {props.title ? (
+          {props.onSwitchEditing ? (
             <div className={styles.actions}>
               <Button className={styles.cancel} onClick={props.onSwitchEditing}>
                 Cancel
               </Button>
               <Button onClick={getUserConfirmation}>Save Changes</Button>
             </div>
-          ): <Button type="submit">+ Add Recipe</Button>}
+          ) : (
+            <Button type="submit">+ Add Recipe</Button>
+          )}
         </form>
       </Card>
     </div>

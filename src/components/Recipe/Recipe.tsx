@@ -4,10 +4,23 @@ import Card from "../UI/Card/Card";
 import styles from "./Recipe.module.css";
 import AddRecipe from "../AddRecipe/AddRecipe";
 import ConfirmModul from "../UI/ConfirmModul/ConfirmModul";
+import { Optional } from "utility-types";
 
-const Recipe = (props) => {
-  const [isEditing, setIsEditing] = useState(false);
-  const [isConfirming, setIsConfirming] = useState(false);
+const Recipe: React.FC<
+  Optional<
+    {
+      id: string;
+      title: string;
+      ingridiants: string[];
+      instructions: string[];
+      src: string;
+      onDelete: () => void;
+    },
+    "src"
+  >
+> = (props) => {
+  const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [isConfirming, setIsConfirming] = useState<boolean>(false);
 
   const switchEditingHandler = () => {
     setIsEditing((prev) => !prev);
@@ -27,11 +40,11 @@ const Recipe = (props) => {
       )}
       {isEditing ? (
         <AddRecipe
+          id={props.id}
           title={props.title}
           instructions={props.instructions}
           ingridiants={props.ingridiants}
-          src={props.src}
-          id={props.id}
+          src={props.src || ''}
           onSwitchEditing={switchEditingHandler}
         />
       ) : (

@@ -3,8 +3,13 @@ import ReactDom from "react-dom";
 import Card from "../Card/Card";
 import Button from "../Button/Button";
 import styles from "./ErrorModul.module.css";
+import React from "react";
 
-const ErrorModul = (props) => {
+const ErrorModul: React.FC<{
+  title: string;
+  text: string;
+  onClosePopup: () => void;
+}> = (props) => {
   return (
     <>
       {ReactDom.createPortal(
@@ -15,7 +20,7 @@ const ErrorModul = (props) => {
             <Button onClick={props.onClosePopup}>Okay</Button>
           </Card>
         </div>,
-        document.getElementById("overlay-root"),
+        document.getElementById("overlay-root") as HTMLDivElement,
       )}
     </>
   );
