@@ -1,6 +1,7 @@
-import { useReducer, useEffect } from "react";
+import { useReducer } from "react";
+import RecipeModel, { RecipeContent } from "../models/Recipe";
 
-const defaultRecipesState = [
+const defaultRecipesState: RecipeModel[] = [
   {
     id: "r1",
     title: "cake",
@@ -21,19 +22,36 @@ const defaultRecipesState = [
   },
 ];
 
-const initializeReducer = () => {
-  return JSON.parse(localStorage.getItem("recipes"));
+const initializeReducer: () => RecipeModel[] = () => {
+  const recipes = localStorage.getItem("recipes");
+
+  return recipes ? JSON.parse(recipes) : defaultRecipesState;
 };
 
-const recipesReducer = (state, action) => {
+const recipesReducer = (
+  state: RecipeModel[],
+  action:
+    | { type: "ADD"; payload: RecipeContent }
+    | { type: "REMOVE"; payload: string }
+    | { type: "EDIT"; payload: RecipeModel },
+) => {
   let recipes;
   switch (action.type) {
     case "ADD":
       //add functionality
+      const lastRecipe = state.at(-1);
+      let newId: string;
+
+      if (lastRecipe) {
+        newId = `r${+lastRecipe.id.replace("r", "") + 1}`;
+      } else {
+        newId = "r1";
+      }
+
       recipes = [
         ...state,
         {
-          id: `r${+state[state.length - 1].id.replace("r", "") + 1}`,
+          id: newId,
           ...action.payload,
         },
       ];
@@ -72,15 +90,15 @@ const useRecipes = () => {
     initializeReducer,
   );
 
-  const addRecipe = (recipe) => {
+  const addRecipe = (recipe: RecipeContent) => {
     dispatchRecipesAction({ type: "ADD", payload: recipe });
   };
 
-  const removeRecipe = (identifier) => {
+  const removeRecipe = (identifier: string) => {
     dispatchRecipesAction({ type: "REMOVE", payload: identifier });
   };
 
-  const editRecipe = (newRecipe) => {
+  const editRecipe = (newRecipe: RecipeModel) => {
     dispatchRecipesAction({ type: "EDIT", payload: newRecipe });
   };
 
