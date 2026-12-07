@@ -11,19 +11,14 @@ const RecipesContext = React.createContext<{
   recipes: [],
   addRecipe: (recipe) => {},
   editRecipe: (newRecipe) => {},
-  removeRecipe: (identifier) => {},
+  removeRecipe: (identifier) => {}
 });
 
-export const RecipesContextProvider: React.FC<{ children: ReactNode }> = ({
-  children,
-}) => {
+export const RecipesContextProvider: React.FC<{ children: ReactNode }> = 
+({ children }) => {
   const recipesObj = useRecipes();
 
-  return (
-    <RecipesContext.Provider value={recipesObj}>
-      {children}
-    </RecipesContext.Provider>
-  );
+  return <RecipesContext.Provider value={recipesObj}>{children}</RecipesContext.Provider>;
 };
 
 export default RecipesContext;

@@ -1,0 +1,75 @@
+.header {
+  width: 100%;
+  height: 5rem;
+  background-color: #87a97d;
+  border-bottom: 2px solid #618560;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-family: "Lato", sans-serif;
+  font-size: 2rem;
+  color: white;
+  margin: 0;
+}
+
+.header ul {
+  width: 100vw;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header li {
+  margin: 0 1rem;
+}
+
+.header a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+.header button {
+  font: inherit;
+  background-color: transparent;
+  border: 1px solid white;
+  color: white;
+  font-weight: bold;
+  padding: 0.5rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.header a:hover {
+  color: #0d4b0b;
+}
+
+.header button:hover {
+  background-color: #618560;
+  color: #0d4b0b;
+}
+
+.profile {
+  background-image: url("../../media/img/profile.webp");
+  background-size: 100% 100%;
+  width: 5vh;
+  height: 5vh;
+  border-radius: 50%;
+  margin: 2vw;
+  box-shadow: 4px 4px 3px black;
+}
+
+.profile  li  a {
+  width: 5vh;
+  height: 5vh;
+}
+
+.link {
+  display: block;
+}
