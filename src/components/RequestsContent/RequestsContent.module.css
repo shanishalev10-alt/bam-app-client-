@@ -1,0 +1,7 @@
+.requests-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vh;
+  padding: 2vh;
+}

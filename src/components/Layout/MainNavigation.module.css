@@ -6,6 +6,8 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   display: flex;
   align-items: center;
+  position: sticky;
+  top: 0cap;
 }
 
 .logo {
@@ -15,8 +17,9 @@
   margin: 0;
 }
 
+
 .header ul {
-  width: 100vw;
+  width: 98vw;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -44,6 +47,7 @@
   padding: 0.5rem 1.5rem;
   border-radius: 6px;
   cursor: pointer;
+  align-self: flex-end;
 }
 
 .header a:hover {
@@ -58,8 +62,8 @@
 .profile {
   background-image: url("../../media/img/profile.webp");
   background-size: 100% 100%;
-  width: 5vh;
-  height: 5vh;
+  width: 6vh;
+  height: 6vh;
   border-radius: 50%;
   margin: 2vw;
   box-shadow: 4px 4px 3px black;
@@ -72,4 +76,22 @@
 
 .link {
   display: block;
+}
+
+.home {
+  background-image: url("../../media/img/home.png");
+  background-size: 100% 100%;
+  width: 6vh;
+  height: 6vh;
+  border-radius: 10px;
+  margin: 2vw;
+}
+
+.home  li  a {
+  width: 5vh;
+  height: 5vh;
+}
+
+nav .active {
+  text-decoration: underline;
 }

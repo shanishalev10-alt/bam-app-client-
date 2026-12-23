@@ -1,33 +1,35 @@
 import { useContext, useEffect } from "react";
-import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import AuthContext from "./store/auth-context";
-import HomePage from "./pages/HomePage";
+import RequestsPage from "./pages/RequestsPage";
 import MainNavigation from "./components/Layout/MainNavigation";
 import AuthPage from "./pages/AuthPage";
 import UserProfile from "./components/Profile/UserProfile";
-
-// const router = [
-//   {path: "/",
-//     element:
-//   }
-// ]
+import ResetPasswordPage from "./pages/ResetPasswordPage";
+import ChangePasswordPage from "./pages/ChangePasswordPage";
 
 function App() {
   const authCtx = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
-    if (!authCtx.isLoggedIn) {
+    if (!authCtx.isLoggedIn && !["/changePassword", "/resetPassword"].includes(location.pathname)) {
       navigate("/auth");
     }
-  }, [navigate]);
+  }, [navigate, authCtx, location.pathname]);
 
   return (
     <>
       {authCtx.isLoggedIn && <MainNavigation />}
       <Routes>
         {!authCtx.isLoggedIn ? (
-          <Route path="/auth" element={<AuthPage />}></Route>
+          <>
+            <Route path="/auth" element={<AuthPage />}></Route>
+            <Route path="/resetPassword" element={<ResetPasswordPage />} />
+            <Route path="/changePassword" element={<ChangePasswordPage />} />
+            <Route path="*" element={<Navigate to="/auth" replace />}></Route>
+          </>
         ) : (
           <>
             <Route
@@ -39,11 +41,11 @@ function App() {
                 </>
               }
             ></Route>
-
-            <Route path="/" element={<HomePage />}></Route>
+            <Route path="/myRequests" element={<RequestsPage />} />
+            {authCtx.userInfo.isAdmin && <Route path="/allRequests" element={<RequestsPage />} />}
+            <Route path="*" element={<Navigate to="/myRequests" replace />}></Route>
           </>
         )}
-        <Route path="*" element={<Navigate to="/auth" replace />}></Route>
       </Routes>
     </>
   );

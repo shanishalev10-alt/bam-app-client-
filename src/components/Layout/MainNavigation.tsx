@@ -1,24 +1,46 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 import AuthContext from "../../store/auth-context";
 
 import classes from "./MainNavigation.module.css";
 import { useContext } from "react";
+import api from "../../api/api";
 
 const MainNavigation = () => {
   const authCtx = useContext(AuthContext);
+
+  const logoutHandler = async () => {
+    try {
+      await api.post("http://localhost:3001/users/logout");
+      authCtx.logout();
+    } catch (error: any) {
+      console.log(error);
+    }
+  };
 
   return (
     <header className={classes.header}>
       <nav>
         <ul>
           <li>
-            <Link to="/profile">
+            <NavLink to="/profile">
               <div className={classes.profile}></div>
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <button onClick={authCtx.logout}>Logout</button>
+            <NavLink to="/myRequests" className={({ isActive }) => (isActive ? classes.active : "")}>
+              <div className={classes.g}>הבקשות שלי</div>
+            </NavLink>
+          </li>
+          {authCtx.userInfo?.isAdmin && (
+            <li>
+              <NavLink to="/allRequests" className={({ isActive }) => (isActive ? classes.active : "")}>
+                <div className={classes.g}>כל הבקשות</div>
+              </NavLink>
+            </li>
+          )}
+          <li>
+            <button onClick={logoutHandler}>יציאה</button>
           </li>
         </ul>
       </nav>

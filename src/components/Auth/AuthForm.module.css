@@ -2,7 +2,7 @@
   margin: 3rem auto;
   width: 95%;
   max-width: 25rem;
-  border-radius: 6px;
+  border-radius: 20px;
   background-color: #38015c;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   padding: 1rem;
@@ -28,6 +28,9 @@
 
 .control {
   margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .control label {
@@ -70,11 +73,6 @@
   border-color: #873abb;
 }
 
-.control {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
 
 .actions .toggle,
 .reset {

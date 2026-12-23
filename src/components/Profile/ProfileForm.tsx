@@ -1,69 +1,97 @@
-import { useContext, useRef, useState } from "react";
+import { useContext, useEffect, useState, useMemo } from "react";
 
-import { useNavigate } from "react-router-dom";
 import AuthContext from "../../store/auth-context";
 import classes from "./ProfileForm.module.css";
+import api from "../../api/api";
 
 const ProfileForm = () => {
-  const [error, setError] = useState(null);
-  const passwordRef = useRef(null);
-
-  const navigate = useNavigate();
+  // const [error, setError] = useState(null)
+  const [name, setName] = useState("");
+  const [personalNumber, setPersonalNumber] = useState("");
+  const [email, setEmail] = useState("");
 
   const authCtx = useContext(AuthContext);
 
-  const submitHandler = (event) => {
+  const hasChanged = useMemo(() => {
+    return (
+      name !== authCtx.userInfo?.name ||
+      email !== authCtx.userInfo?.email ||
+      personalNumber !== authCtx.userInfo?.personalNumber
+    );
+  }, [authCtx.userInfo, name, email, personalNumber]);
+
+  useEffect(() => {
+    console.log(authCtx.userInfo?.name);
+    setEmail(authCtx.userInfo?.email || "");
+    setName(authCtx.userInfo?.name || "");
+    setPersonalNumber(authCtx.userInfo?.personalNumber || "");
+  }, [authCtx.userInfo]);
+
+  const submitHandler = async (event: React.SubmitEvent) => {
     event.preventDefault();
-
-    const password = passwordRef.current.value;
-
+    console.log("submit");
     //add validation
-
-    fetch(
-      "https://identitytoolkit.googleapis.com/v1/accounts:update?key=AIzaSyC9EvSACMQ36Rq85OSogVxkWSNConB02q8",
-      {
-        method: "POST",
-        body: JSON.stringify({
-          idToken: authCtx.token,
-          password,
-          returnSecureToken: false,
-        }),
-        headers: {
-          "Content-type": "application/json",
-        },
-      },
-    )
-      .then((response) => {
-        if (response.ok) {
-          return response.json();
-        } else {
-          return response.json().then((data) => {
-            let errorMessage = "Authentication failed";
-            if (data && data.error && data.error.message) {
-              errorMessage = data.error.message;
-            }
-            throw new Error(errorMessage);
-          });
-        }
-      })
-      .then((data) => {
-        console.log(data);
-        navigate("/", { replace: true });
-      })
-      .catch((error) => {
-        console.log(error);
-        setError(error.message);
+    try {
+      console.log(`http://localhost:3001/users/${authCtx.userInfo?.id}`);
+      const response = await api.patch(`http://localhost:3001/users/${authCtx.userInfo?.id}`, {
+        email,
+        name,
+        personalNumber
       });
+      authCtx.resetUserInfo({
+        id: response.data._id,
+        name: response.data.name,
+        email: response.data.email,
+        personalNumber: response.data.personalNumber,
+        isAdmin: response.data.isAdmin ?? false
+      });
+    } catch (error: any) {
+      console.log(error);
+    }
   };
 
   return (
     <form className={classes.form} onSubmit={submitHandler}>
       <div className={classes.control}>
-        <label htmlFor="new-password">ססמה חדשה</label>
-        <input type="password" id="new-password" ref={passwordRef} />
+        <label>
+          שם
+          <input
+            type="name"
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value);
+            }}
+          />
+        </label>
+      </div>
+      <div className={classes.control}>
+        <label>
+          מספר אישי
+          <input
+            type="personalNumber"
+            value={personalNumber}
+            onChange={(event) => {
+              setPersonalNumber(event.target.value);
+            }}
+          />
+        </label>
+      </div>
+      <div className={classes.control}>
+        <label>
+          אימייל
+          <input
+            type="email"
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+            }}
+          />
+        </label>
       </div>
       <div className={classes.action}>
-        <button>Change Password</button>
+        <button className={!hasChanged ? classes.disabled : ""} disabled={!hasChanged}>
+          שמור שינויים
+        </button>
       </div>
     </form>
   );

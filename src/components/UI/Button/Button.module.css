@@ -1,12 +1,11 @@
 .button {
   font: inherit;
-  padding: 0.5rem 1.5rem;
-  border: 1px solid #4D0E58;
+  background-color: #87A97D;
   color: white;
-  background: #4D0E58;
-  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.479);
+  font-weight: bold;
+  padding: 0.5rem 1.5rem;
+  border-radius: 6px;
   cursor: pointer;
-  border-radius: 0.5rem;
 }
 
 .button:focus {
@@ -14,12 +13,12 @@
 }
 
 .button:hover{
-  background: #613069;
-  border-color: #854591;
+  background-color: #618560;
+  color: #0d4b0b;
   box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.564);
 }
 
 .button:active {
-  background: #431b49;
-  border-color: #301035;
+  background-color: #87A97D;
+  color: white;
 }

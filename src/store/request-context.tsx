@@ -1,0 +1,152 @@
+import React, { useCallback, useContext, useState, type ReactNode } from "react";
+import api from "../api/api";
+import type { BamRequestInfo, FilterOptions, IRequest } from "../models/types";
+import { useLocation } from "react-router-dom";
+
+const url = "http://localhost:3001";
+
+const RequestContext = React.createContext<{
+  //this is important, do not delete it
+  requests: IRequest[];
+  createRequest: (requestData: BamRequestInfo) => Promise<any>;
+  getMyRequests: (filterOptions: FilterOptions) => Promise<any>;
+  getAllRequests: (filterOptions: FilterOptions) => Promise<any>;
+  replyToRequest: (requestId: string, answer: { approved: boolean; refusalReason?: string }) => Promise<any>;
+  getRequest: (requestId: string) => Promise<any>;
+  isLoading: boolean;
+}>({
+  requests: [],
+  createRequest: async (requestData: BamRequestInfo) => {},
+  getMyRequests: async (filterOptions: FilterOptions) => {},
+  getAllRequests: async (filterOptions: FilterOptions) => {},
+  replyToRequest: async (requestId: string, answer: { approved: boolean; refusalReason?: string }) => {},
+  getRequest: async (requestId: string) => {},
+  isLoading: false
+});
+
+export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+  const [requests, setRequests] = useState<IRequest[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [filters, setFilters] = useState<FilterOptions>({sortBy:"desc",status:"פתוח"});
+  const location = useLocation();
+
+  const refreshRequests = () => {
+    if (location.pathname === "/myRequests") {
+      getMyRequests(filters);
+    } else {
+      getAllRequests(filters);
+    }
+  };
+
+  const createRequest = async (requestData: BamRequestInfo) => {
+    try {
+      setIsLoading(true);
+      await api.post(`${url}/requests`, requestData);
+      setIsLoading(false);
+      refreshRequests();
+      return;
+    } catch (error: any) {
+      setIsLoading(false);
+      return { error };
+    }
+  };
+
+  const getMyRequests = useCallback(async (filterOptions: FilterOptions) => {
+    try {
+      setIsLoading(true);
+      setFilters(filterOptions);
+      //deal with sort skip limit
+      const filterString = new URLSearchParams(filterOptions).toString();
+      console.log(filterString);
+      const response = await api.get(`${url}/requests/myRequests?${filterString}`);
+      console.log(response.data);
+      const requests = response.data[0]._id
+        ? response.data.map((request: any) => {
+            const date = new Date(request.date);
+            const dateString = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+            return {
+              date: dateString,
+              type: request.type,
+              details: request.details || "",
+              id: request._id
+            };
+          })
+        : [];
+      console.log(requests);
+      setRequests(requests);
+      setIsLoading(false);
+      return;
+    } catch (error: any) {
+      console.log(error);
+      setIsLoading(false);
+      return { error };
+    }
+  }, []);
+
+  const getAllRequests = useCallback(async (filterOptions: FilterOptions) => {
+    try {
+      setIsLoading(true);
+      setFilters(filterOptions);
+      //deal with sort skip limit
+      const filterString = new URLSearchParams(filterOptions).toString();
+      console.log(filterString);
+      const response = await api.get(`${url}/requests?${filterString}`);
+
+      const requests = response.data[0]._id
+        ? response.data.map((request: any) => {
+            const date = new Date(request.date);
+            const dateString = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+            return {
+              date: dateString,
+              type: request.type,
+              id: request._id,
+              owner: request.owner
+            };
+          })
+        : [];
+      setRequests(requests);
+      setIsLoading(false);
+      return;
+    } catch (error: any) {
+      setIsLoading(false);
+      return { error };
+    }
+  }, []);
+
+  const replyToRequest = async (requestId: string, answer: { approved: boolean; refusalReason?: string }) => {
+    try {
+      const response = await api.patch(`${url}/requests/reply/${requestId}`, answer);
+      refreshRequests();
+      return { response };
+    } catch (error: any) {
+      return { error };
+    }
+  };
+
+  const getRequest = useCallback(async (requestId: string) => {
+    try {
+      const response = await api.get(`${url}/requests/${requestId}`);
+      return { request: response.data };
+    } catch (error) {
+      return { error };
+    }
+  }, []);
+
+  return (
+    <RequestContext.Provider
+      value={{
+        requests,
+        createRequest,
+        getMyRequests,
+        getAllRequests,
+        replyToRequest,
+        getRequest,
+        isLoading
+      }}
+    >
+      {children}
+    </RequestContext.Provider>
+  );
+};
+
+export default RequestContext;

@@ -1,0 +1,25 @@
+.request {
+  font-size: 1rem;
+  margin: auto;
+  width: 50vw;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2VW ;
+  box-shadow:
+    0px 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0px 1px 1px 0px rgba(0, 0, 0, 0.14),
+    0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  border-radius: 1vw;
+  height: 12vh;
+  align-items: center;
+  background-color: rgb(241, 228, 151);
+}
+
+.request:hover {
+  background-color: rgb(170, 158, 89);
+}
+
+.wordwrap {
+    word-wrap: break-word;
+    width: 20%;
+}

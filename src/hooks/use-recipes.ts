@@ -1,5 +1,5 @@
 import { useReducer } from "react";
-import RecipeModel, { RecipeContent } from "../models/recipe";
+import RecipeModel, { RecipeContent } from "../models/types";
 
 const defaultRecipesState: RecipeModel[] = [
   {
