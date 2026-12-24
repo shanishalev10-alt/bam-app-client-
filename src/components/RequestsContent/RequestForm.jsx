@@ -41,6 +41,7 @@ const RequestForm = (props) => {
         <textarea
           id="details"
           type="details"
+          
           aria-invalid={errors.details ? "true" : "false"}
           {...register("details")}
         />

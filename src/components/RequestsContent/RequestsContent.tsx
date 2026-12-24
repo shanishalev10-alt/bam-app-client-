@@ -24,7 +24,7 @@ const RequestContent = () => {
 
   return (
     <section className={classes["requests-page"]}>
-      {!isAddRequest ? (
+      {location.pathname === "/myRequests" && (!isAddRequest ? (
         <Button
           onClick={() => {
             setIsAddRequest(true);
@@ -38,7 +38,7 @@ const RequestContent = () => {
             setIsAddRequest(false);
           }}
         />
-      )}
+      ))}
 
       <FilterBar onSetFilters={setFilters}/>
       <BamRequestList filters={filters}/>

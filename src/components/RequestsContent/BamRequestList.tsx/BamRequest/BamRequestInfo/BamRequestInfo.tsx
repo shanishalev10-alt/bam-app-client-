@@ -1,15 +1,18 @@
 import classes from "./BamRequestInfo.module.css";
 import PopUp from "../../../../UI/PopUp/PopUp";
-import { FC, useCallback, useContext, useEffect, useState } from "react";
+import { FC, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Button from "../../../../UI/Button/Button";
 import RequestContext from "../../../../../store/request-context";
 import LoadingSpinner from "../../../../UI/LoadingSpinner/LoadingSpinner";
 import { FilterOptions, IRequestInfo } from "../../../../../models/types";
+import exit from "../../../../../media/img/cross.png";
 
 const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: FilterOptions }> = (props) => {
   const [requestInfo, setRequestInfo] = useState<IRequestInfo>();
   const [error, setError] = useState("");
+  const [showReject, setShowReject] = useState(false);
+  const detailsRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
   const { getRequest, replyToRequest } = useContext(RequestContext);
   const isAllowResponse = location.pathname === "/allRequests" && props.filters.status === "פתוח";
@@ -37,8 +40,18 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
       } else {
         replyToRequest(props.id, { approved: false });
       }
+      console.log("denied");
     } else {
+      console.log("approved");
       replyToRequest(props.id, { approved: true });
+    }
+  };
+
+  const rejectClickHandler = () => {
+    if (!showReject) {
+      setShowReject(true);
+    } else {
+      answerRequest(false);
     }
   };
 
@@ -49,6 +62,7 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
     <PopUp onClosePopup={props.onClosePopup}>
       <section className={classes.content}>
         <h1>פרטי התקלה</h1>
+        <img src={exit} alt="exit" className={classes.exit} onClick={props.onClosePopup} />
         {error ? (
           <p>{`error`}</p>
         ) : requestInfo ? (
@@ -84,16 +98,29 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
               </label>
             </div>
             {isAllowResponse && (
-              <div className={classes["center-align"]}>
-                <button className={classes.reject}>דחייה</button>
-                <Button
-                  onClick={() => {
-                    answerRequest(true);
-                  }}
-                >
-                  אישור
-                </Button>
-              </div>
+              <>
+                {showReject && (
+                  <div className={classes["center-align"]}>
+                    <label className={classes.details}>
+                      נימוק הדחייה: <textarea  name="" id="rejection-details" />
+                    </label>
+                  </div>
+                )}
+                <div className={classes["center-align"]}>
+                  <button className={classes.reject} onClick={rejectClickHandler}>
+                    דחייה
+                  </button>
+                  {!showReject && (
+                    <Button
+                      onClick={() => {
+                        answerRequest(true);
+                      }}
+                    >
+                      אישור
+                    </Button>
+                  )}
+                </div>
+              </>
             )}
           </>
         ) : (

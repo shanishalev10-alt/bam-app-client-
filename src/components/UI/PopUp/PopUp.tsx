@@ -5,9 +5,10 @@ import { FC, ReactNode } from "react";
 
 const PopUp: FC<{ children: ReactNode; onClosePopup: () => void }> = (props) => {
   return ReactDom.createPortal(
-    <div className={classes["dark-background"]} onClick={props.onClosePopup}>
-      <Card className={classes.popup}>{props.children}</Card>
-    </div>,
+    <>
+      <div className={classes["dark-background"]} >
+      <Card className={classes.popup}>{props.children}</Card></div>
+    </>,
     document.getElementById("overlay-root") as HTMLDivElement
   );
 };

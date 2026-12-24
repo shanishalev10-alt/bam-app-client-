@@ -66,6 +66,7 @@
   border: 1px solid #9f5ccc;
   border-radius: 4px;
   padding: 0.5rem 2.5rem;
+  margin: 0;
 }
 
 .actions button:hover {
@@ -80,12 +81,13 @@
   background-color: transparent;
   color: #9f5ccc;
   border: none;
-  padding: 0.15rem 1.5rem;
+  padding: 0;
 }
 
 .reset {
   color: #d11c1c;
   align-self: center;
+  margin: 0;
 }
 
 .reset  {

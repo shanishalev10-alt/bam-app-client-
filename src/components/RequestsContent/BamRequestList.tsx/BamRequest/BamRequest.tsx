@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import classes from "./BamRequest.module.css";
 import BamRequestInfo from "./BamRequestInfo/BamRequestInfo";
 import { FilterOptions } from "../../../../models/types";
+import { useLocation } from "react-router-dom";
 
 const BamRequest: React.FC<{
   id: string;
@@ -9,10 +10,12 @@ const BamRequest: React.FC<{
   type: string;
   owner?: string;
   details?: string;
-  status?: "אושר" | "נדחה";
+  status?:"פתוח"|"סגור"
+  approved?: "אושר" | "נדחה";
   filters: FilterOptions;
 }> = (props) => {
   const [isInfo, setIsInfo] = useState(false);
+  const location = useLocation();
 
   return !isInfo ? (
     <div
@@ -22,9 +25,9 @@ const BamRequest: React.FC<{
       }}
     >
       <p className={classes.wordwrap}>{props.type}</p>
-      {props.details && <p className={classes.wordwrap}>{props.details}</p>}
+       {location.pathname === "/myRequests" && <p className={classes.wordwrap}>{props.details && `${props.details.slice(0, 20)}...`}</p>}
       {props.owner && <p className={classes.wordwrap}>{props.owner}</p>}
-      {props.status && <p>{props.status}</p>}
+      {props.approved && props.status === "סגור" && <p>{props.approved}</p>}
       <p>{`${props.date}`}</p>
     </div>
   ) : (

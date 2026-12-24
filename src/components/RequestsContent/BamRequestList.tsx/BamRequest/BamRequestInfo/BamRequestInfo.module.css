@@ -46,3 +46,18 @@
   border-radius: 15px;
   max-width: 100%;
 }
+
+.exit {
+  width: 30px;
+  position: absolute;
+  top: 18px;
+  left: 15px;
+}
+
+.details {
+  display: flex;
+}
+
+.details input {
+  align-self: center;
+}

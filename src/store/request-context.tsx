@@ -68,7 +68,9 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
               date: dateString,
               type: request.type,
               details: request.details || "",
-              id: request._id
+              id: request._id,
+              status:request.status,
+              approved: request.approved
             };
           })
         : [];
@@ -91,6 +93,9 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       const filterString = new URLSearchParams(filterOptions).toString();
       console.log(filterString);
       const response = await api.get(`${url}/requests?${filterString}`);
+      if (filterOptions.status === "סגור") {
+
+      }
 
       const requests = response.data[0]._id
         ? response.data.map((request: any) => {
@@ -100,10 +105,13 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
               date: dateString,
               type: request.type,
               id: request._id,
-              owner: request.owner
+              owner: request.owner,
+              status:request.status,
+              approved: request.approved
             };
           })
         : [];
+        
       setRequests(requests);
       setIsLoading(false);
       return;
@@ -115,11 +123,14 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
 
   const replyToRequest = async (requestId: string, answer: { approved: boolean; refusalReason?: string }) => {
     try {
+      console.log(answer)
       const response = await api.patch(`${url}/requests/reply/${requestId}`, answer);
       refreshRequests();
+      console.log(response)
       return { response };
     } catch (error: any) {
       return { error };
+
     }
   };
 
