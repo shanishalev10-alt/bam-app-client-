@@ -1,9 +1,31 @@
+.auth-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+}
+
+.auth-page h1 {
+  width: 80%;
+  text-align: center;
+  margin: auto;
+  margin-top: 20px;
+  color: #393F39;
+}
+ 
+.auth-page img {
+  width: 50vw;
+  height: 100vh;
+}
+
 .auth {
+  width: 50vw;
+}
+
+.auth form  {
   margin: 3rem auto;
-  width: 95%;
   max-width: 25rem;
   border-radius: 20px;
-  background-color: #38015c;
+  background-color: #618560;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
   padding: 1rem;
   text-align: right;
@@ -21,7 +43,8 @@
   width: 100%;
 }
 
-.auth h1 {
+.auth h2 {
+  font-size: 2rem;
   text-align: center;
   color: white;
 }
@@ -31,6 +54,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 80%;
 }
 
 .control label {
@@ -43,7 +67,7 @@
 .control input {
   font: inherit;
   background-color: #f1e1fc;
-  color: #38015c;
+  color: black;
   border-radius: 4px;
   border: 1px solid white;
   width: 100%;
@@ -62,42 +86,39 @@
   cursor: pointer;
   font: inherit;
   color: white;
-  background-color: #9f5ccc;
-  border: 1px solid #9f5ccc;
+  background-color: #87a97d;
+  border: 1px solid #87a97d;
   border-radius: 4px;
   padding: 0.5rem 2.5rem;
   margin: 0;
 }
 
 .actions button:hover {
-  background-color: #873abb;
-  border-color: #873abb;
+  background-color: #374936;
+  border-color: #618560;
 }
-
 
 .actions .toggle,
 .reset {
   margin-top: 1rem;
   background-color: transparent;
-  color: #9f5ccc;
+  color: #393f39;
   border: none;
   padding: 0;
 }
 
 .reset {
-  color: #d11c1c;
+  color: #af1212;
+  font-weight: 700;
   align-self: center;
   margin: 0;
-}
-
-.reset  {
   width: fit-content;
   height: fit-content;
   cursor: pointer;
 }
 .actions .toggle:hover {
   background-color: transparent;
-  color: #ae82cc;
+  color: black;
 }
 
 .error {

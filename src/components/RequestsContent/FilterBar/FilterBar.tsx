@@ -2,7 +2,6 @@ import { useLocation } from "react-router-dom";
 import classes from "./FilterBar.module.css";
 import React, { FC, useEffect, useState, useRef } from "react";
 import { FilterOptions } from "../../../models/types";
-import Button from "../../UI/Button/Button";
 import DateRangePicker from "daterangepicker";
 import "daterangepicker/daterangepicker.css";
 
@@ -56,7 +55,7 @@ const FilterBar: FC<{ onSetFilters: (filterOptions: FilterOptions) => void }> = 
     if (event.target.value === "all") {
       setApproved(undefined);
     } else {
-      setApproved(event.target.value ==="true" ? true : false);
+      setApproved(event.target.value === "true" ? true : false);
     }
   };
 
@@ -92,10 +91,10 @@ const FilterBar: FC<{ onSetFilters: (filterOptions: FilterOptions) => void }> = 
       endDate, //handle date,
       approved
     };
-    console.log(filters);
     Object.keys(filters).forEach((key) => filters[key] === undefined && delete filters[key]);
-    props.onSetFilters(filters);
-    console.log("in")
+    props.onSetFilters((prevFilters) => {
+      return { ...prevFilters, ...filters };
+    });
   }, [sortBy, status, type, ownerNumber, startDate, endDate, approved]);
 
   return (

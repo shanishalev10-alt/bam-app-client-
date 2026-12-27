@@ -2,8 +2,10 @@ import React, { useRef, useState, useContext } from "react";
 import api from "../../api/api";
 import AuthContext from "../../store/auth-context";
 import { useNavigate } from "react-router-dom";
+import LoadingSpinner from "../UI/LoadingSpinner/LoadingSpinner"
 
 import classes from "./AuthForm.module.css";
+import coverPic from "../../media/img/cover.webp";
 
 const AuthForm: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -79,70 +81,74 @@ const AuthForm: React.FC = () => {
   const sendResetLinkHandler = async () => {
     try {
       //add validation
-      await api.post(`http://localhost:3001/users/resetPasswordLink/${emailRef.current?.value}`)
-      navigate("/resetPassword")
+      await api.post(`http://localhost:3001/users/resetPasswordLink/${emailRef.current?.value}`);
+      navigate("/resetPassword");
     } catch (error: any) {
-      console.log(error)
+      console.log(error);
     }
   };
 
   return (
-    <section className={classes.auth}>
-      <h1>{isLogin ? "התחברות" : isResetPassword ? "שחזור ססמה" : "הרשמה"}</h1>
-      <form onSubmit={submitHandler}>
-        {!isLogin && !isResetPassword && (
-          <>
-            <div className={classes.control}>
-              <label htmlFor="name">
-                שם
-                <input type="name" id="name" required ref={nameRef} />
-              </label>
-            </div>
-            <div className={classes.control}>
-              <label htmlFor="personalNumber">
-                מספר אישי
-                <input type="number" id="personalNumber" required ref={personalNumberRef} />
-              </label>
-            </div>
-          </>
-        )}
-        <div className={classes.control}>
-          <label htmlFor="email">
-            אימייל
-            <input type="email" id="email" required ref={emailRef} />
-          </label>
-        </div>
-        <div className={classes.control}>
-          {!isResetPassword && (
-            <label htmlFor="password">
-              ססמה
-              <input type="password" id="password" required ref={passwordRef} />
+    <div className={classes["auth-page"]}>
+      <img src={coverPic} alt="cover" />
+      <section className={classes.auth}>
+      <h1>ברוכים הבאים למערכת הפניות של מדור בם</h1>
+        <form onSubmit={submitHandler}>
+          <h2>{isLogin ? "התחברות" : isResetPassword ? "שחזור ססמה" : "הרשמה"}</h2>
+          {!isLogin && !isResetPassword && (
+            <>
+              <div className={classes.control}>
+                <label htmlFor="name">
+                  שם
+                  <input type="name" id="name" required ref={nameRef} />
+                </label>
+              </div>
+              <div className={classes.control}>
+                <label htmlFor="personalNumber">
+                  מספר אישי
+                  <input type="number" id="personalNumber" required ref={personalNumberRef} />
+                </label>
+              </div>
+            </>
+          )}
+          <div className={classes.control}>
+            <label htmlFor="email">
+              אימייל
+              <input type="email" id="email" required ref={emailRef} />
             </label>
-          )}
-          {isLogin && !isResetPassword && (
-            <button className={classes.reset} type="button" onClick={resetPasswordHandler}>
-              שכחתי ססמה
-            </button>
-          )}
-        </div>
-        <div className={classes.actions}>
-          {isResetPassword ? (
-            <button type="button" onClick={sendResetLinkHandler}>
-              איפוס ססמה
-            </button>
-          ) : (
-            !isLoading && <button>{isLogin ? "התחבר" : "צור חשבון"}</button>
-          )}
-          {isLoading && <p>טוען...</p>}
-          {!isResetPassword && (
-            <button type="button" className={classes.toggle} onClick={switchAuthModeHandler}>
-              {error && <p className={classes.error}>{error}</p>}
-              {isLogin ? "צור חשבון" : "התחברות עם חשבון קיים"}
-            </button>
-          )}
-        </div>
-      </form>
-    </section>
+          </div>
+          <div className={classes.control}>
+            {!isResetPassword && (
+              <label htmlFor="password">
+                ססמה
+                <input type="password" id="password" required ref={passwordRef} />
+              </label>
+            )}
+            {isLogin && !isResetPassword && (
+              <button className={classes.reset} type="button" onClick={resetPasswordHandler}>
+                שכחתי ססמה
+              </button>
+            )}
+          </div>
+          <div className={classes.actions}>
+            {isResetPassword ? (
+              <button type="button" onClick={sendResetLinkHandler}>
+                איפוס ססמה
+              </button>
+            ) : (
+              !isLoading && <button>{isLogin ? "התחבר" : "צור חשבון"}</button>
+            )}
+            {isLoading && <LoadingSpinner/>}
+            {!isResetPassword && (
+              <button type="button" className={classes.toggle} onClick={switchAuthModeHandler}>
+                {error && <p className={classes.error}>{error}</p>}
+                {isLogin ? "צור חשבון" : "התחברות עם חשבון קיים"}
+              </button>
+            )}
+          </div>
+        </form>
+      </section>
+    </div>
   );
 };
 

@@ -6,13 +6,13 @@ import Button from "../../../../UI/Button/Button";
 import RequestContext from "../../../../../store/request-context";
 import LoadingSpinner from "../../../../UI/LoadingSpinner/LoadingSpinner";
 import { FilterOptions, IRequestInfo } from "../../../../../models/types";
-import exit from "../../../../../media/img/cross.png";
+import exitPic from "../../../../../media/img/cross.png";
 
 const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: FilterOptions }> = (props) => {
   const [requestInfo, setRequestInfo] = useState<IRequestInfo>();
   const [error, setError] = useState("");
   const [showReject, setShowReject] = useState(false);
-  const detailsRef = useRef<HTMLInputElement>(null);
+  const detailsRef = useRef<HTMLTextAreaElement>(null);
   const location = useLocation();
   const { getRequest, replyToRequest } = useContext(RequestContext);
   const isAllowResponse = location.pathname === "/allRequests" && props.filters.status === "פתוח";
@@ -51,21 +51,27 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
     if (!showReject) {
       setShowReject(true);
     } else {
-      answerRequest(false);
+      const reason = detailsRef.current?.value;
+      if (!reason) {
+        setError("נא נמק דחייה.");
+        return;
+      }
+      answerRequest(false, reason);
     }
   };
 
   const date = new Date(requestInfo?.date || "");
   const dateStr = `${date.getDate()}/${date.getMonth()}/${date.getFullYear()}`;
 
+  const status =
+    requestInfo?.status === "סגור" ? `${requestInfo.approved ? "אושרה" : "נדחתה"}` : requestInfo?.status;
+
   return (
     <PopUp onClosePopup={props.onClosePopup}>
       <section className={classes.content}>
         <h1>פרטי התקלה</h1>
-        <img src={exit} alt="exit" className={classes.exit} onClick={props.onClosePopup} />
-        {error ? (
-          <p>{`error`}</p>
-        ) : requestInfo ? (
+        <img src={exitPic} alt="exit" className={classes.exit} onClick={props.onClosePopup} />
+        {requestInfo ? (
           <>
             <div className={classes["row-align"]}>
               <label>
@@ -76,16 +82,19 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
               </label>
               <label>
                 סטטוס:
-                <p>
-                  {requestInfo.status === "סגור"
-                    ? `${requestInfo.approved ? "אושרה" : "נדחתה"}`
-                    : requestInfo.status}
+                <p className={status === "נדחתה" ? classes.red : status === "אושרה" ? classes.green : ""}>
+                  {status}
                 </p>
               </label>
             </div>
             <label>
               פירוט: <p>{requestInfo.details}</p>
             </label>
+            {requestInfo.refusalReason && (
+              <label>
+                סיבת הדחייה: <p>{requestInfo.refusalReason}</p>
+              </label>
+            )}
             <div className={classes["row-align"]}>
               <label>
                 שם היוזר: <p>{requestInfo.owner.name}</p>
@@ -100,11 +109,14 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
             {isAllowResponse && (
               <>
                 {showReject && (
-                  <div className={classes["center-align"]}>
-                    <label className={classes.details}>
-                      נימוק הדחייה: <textarea  name="" id="rejection-details" />
-                    </label>
-                  </div>
+                  <>
+                    <div className={classes["center-align"]}>
+                      <label className={classes.details}>
+                        נימוק הדחייה: <textarea required ref={detailsRef} name="" id="rejection-details" />
+                      </label>
+                    </div>
+                    {error && <p className={`${classes["center-align"]} ${classes.error}`}>{error}</p>}
+                  </>
                 )}
                 <div className={classes["center-align"]}>
                   <button className={classes.reject} onClick={rejectClickHandler}>

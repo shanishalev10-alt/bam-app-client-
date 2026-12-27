@@ -24,8 +24,8 @@ export interface BamRequestInfo {
 
 export interface FilterOptions {
   sortBy?: string;
-  limit?: string;
-  skip?: string;
+  limit?: number;
+  skip?: number;
   startDate?: Date;
   endDate?: Date;
   type?: "השחרה" | "אישור כניסה" | "קידוד חוגר" | "חתימת טופס שוס";

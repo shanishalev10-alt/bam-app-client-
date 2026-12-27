@@ -1,13 +1,13 @@
 import { useForm } from "react-hook-form";
 import Button from "../UI/Button/Button";
 import classes from "./RequestForm.module.css";
-import { useContext, useRef } from "react";
+import React, { useContext, useRef } from "react";
 import RequestContext from "../../store/request-context";
 import exitIcon from "../../media/img/cross.png";
 
-const RequestForm = (props) => {
+const RequestForm: React.FC<{ onCloseForm: () => void }> = (props) => {
   const requestCtx = useContext(RequestContext);
-  const formRef = useRef(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const {
     register,
@@ -17,10 +17,10 @@ const RequestForm = (props) => {
     defaultValues: { details: "", type: "" }
   });
 
-  const onSubmit = (data) => {
+  const onSubmit = (data: any) => {
     console.log(data);
     requestCtx.createRequest(data);
-    formRef.current.reset();
+    formRef.current?.reset();
     props.onCloseForm();
   };
 
@@ -38,13 +38,7 @@ const RequestForm = (props) => {
       </label>
       <label>
         פירוט
-        <textarea
-          id="details"
-          type="details"
-          
-          aria-invalid={errors.details ? "true" : "false"}
-          {...register("details")}
-        />
+        <textarea id="details" aria-invalid={errors.details ? "true" : "false"} {...register("details")} />
       </label>
       {errors.details && <p role="alert">{errors.details.message}</p>}
 

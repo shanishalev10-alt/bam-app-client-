@@ -10,7 +10,7 @@ const BamRequest: React.FC<{
   type: string;
   owner?: string;
   details?: string;
-  status?:"פתוח"|"סגור"
+  status?: "פתוח" | "סגור";
   approved?: "אושר" | "נדחה";
   filters: FilterOptions;
 }> = (props) => {
@@ -25,7 +25,11 @@ const BamRequest: React.FC<{
       }}
     >
       <p className={classes.wordwrap}>{props.type}</p>
-       {location.pathname === "/myRequests" && <p className={classes.wordwrap}>{props.details && `${props.details.slice(0, 20)}...`}</p>}
+      {location.pathname === "/myRequests" && (
+        <p className={classes.wordwrap}>
+          {props.details && `${props.details.slice(0, 20).trim()}${props.details.length > 20 ? "..." : ""}`}
+        </p>
+      )}
       {props.owner && <p className={classes.wordwrap}>{props.owner}</p>}
       {props.approved && props.status === "סגור" && <p>{props.approved}</p>}
       <p>{`${props.date}`}</p>

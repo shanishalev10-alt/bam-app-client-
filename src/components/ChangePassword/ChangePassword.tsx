@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import classes from "./ChangePassword.module.css";
 import api from "../../api/api";
 import { useLocation, useNavigate } from "react-router-dom";
+import LoadingSpinner from "../UI/LoadingSpinner/LoadingSpinner";
 
 const ChangePassword = () => {
   const [error, setError] = useState<string | null>(null);
   const [isValid, setIsValid] = useState(true); //change this to false and add validation
-  const [passwordReseted, setPasswordReseted] = useState(false)
+  const [passwordReseted, setPasswordReseted] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
   const passwordConfirmationRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
@@ -14,7 +15,7 @@ const ChangePassword = () => {
   const resetToken = queryParams.get("resetToken") ?? "";
   console.log(queryParams.get("resetToken"));
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   //   useEffect(() => {
   //     const password = passwordRef.current?.value;
@@ -30,47 +31,53 @@ const ChangePassword = () => {
 
   const submitHandler = async (event: React.SubmitEvent) => {
     event.preventDefault();
-    
+
     try {
-     const response = await api.patch(`http://localhost:3001/users/changePassword/${resetToken}`, {
+      const response = await api.patch(`http://localhost:3001/users/changePassword/${resetToken}`, {
         newPassword: passwordRef.current?.value
       });
-      console.log(response)
-      setPasswordReseted(true)
-      setTimeout(()=>{
-        navigate("auth")
-      }, 2000)
+      console.log(response);
+      setPasswordReseted(true);
+      setTimeout(() => {
+        navigate("auth");
+      }, 2000);
     } catch (error: any) {
-        setError(error.message)
+      setError(error.message);
     }
   };
 
-  return (<>
-    {passwordReseted? 
-    <p>Password was successfully changed</p>
-    :<section className={classes.auth}>
-      <h1>Reset your password here</h1>
-      <form onSubmit={submitHandler}>
-        <div className={classes.control}>
-          <label>
-            ססמה
-            <input type="password" id="password" required ref={passwordRef} />
-          </label>
-        </div>
-        <div className={classes.control}>
-          <label>
-            אימות ססמה
-            <input type="password" id="password-confirmation" required ref={passwordConfirmationRef} />
-          </label>
-        </div>
-        {error && <p className={classes.error}>{error}</p>}
-        <div className={classes.actions}>
-          <button className={!isValid ? classes.disabled : ""} disabled={!isValid}>
-            שנה ססמה
-          </button>
-        </div>
-      </form>
-    </section>}</>
+  return (
+    <>
+      {passwordReseted ? (
+        <>
+          <p>הססמה אופסה בהצלחה!</p> <LoadingSpinner />
+        </>
+      ) : (
+        <section className={classes.auth}>
+          <h1>עדכן ססמה כאן:</h1>
+          <form onSubmit={submitHandler}>
+            <div className={classes.control}>
+              <label>
+                ססמה
+                <input type="password" id="password" required ref={passwordRef} />
+              </label>
+            </div>
+            <div className={classes.control}>
+              <label>
+                אימות ססמה
+                <input type="password" id="password-confirmation" required ref={passwordConfirmationRef} />
+              </label>
+            </div>
+            {error && <p className={classes.error}>{error}</p>}
+            <div className={classes.actions}>
+              <button className={!isValid ? classes.disabled : ""} disabled={!isValid}>
+                שנה ססמה
+              </button>
+            </div>
+          </form>
+        </section>
+      )}
+    </>
   );
 };
 

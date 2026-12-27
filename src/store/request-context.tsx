@@ -13,6 +13,7 @@ const RequestContext = React.createContext<{
   getAllRequests: (filterOptions: FilterOptions) => Promise<any>;
   replyToRequest: (requestId: string, answer: { approved: boolean; refusalReason?: string }) => Promise<any>;
   getRequest: (requestId: string) => Promise<any>;
+  getExtraRequests: () => void;
   isLoading: boolean;
 }>({
   requests: [],
@@ -21,13 +22,19 @@ const RequestContext = React.createContext<{
   getAllRequests: async (filterOptions: FilterOptions) => {},
   replyToRequest: async (requestId: string, answer: { approved: boolean; refusalReason?: string }) => {},
   getRequest: async (requestId: string) => {},
+  getExtraRequests: () => {},
   isLoading: false
 });
 
 export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [requests, setRequests] = useState<IRequest[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [filters, setFilters] = useState<FilterOptions>({sortBy:"desc",status:"פתוח"});
+  const [filters, setFilters] = useState<FilterOptions>({
+    sortBy: "desc",
+    status: "פתוח",
+    limit: 20,
+    skip: 0
+  });
   const location = useLocation();
 
   const refreshRequests = () => {
@@ -36,6 +43,17 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     } else {
       getAllRequests(filters);
     }
+  };
+
+  const getExtraRequests = () => {
+    if (location.pathname === "/myRequests") {
+      getMyRequests({ ...filters, skip: filters.skip || 0 + 1 }, true);
+    } else {
+      getAllRequests({ ...filters, skip: filters.skip || 0 + 1 }, true);
+    }
+    setFilters((prev:FilterOptions) => {
+      return { ...prev, skip: (prev.skip || 0) + 1 };
+    });
   };
 
   const createRequest = async (requestData: BamRequestInfo) => {
@@ -51,11 +69,11 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     }
   };
 
-  const getMyRequests = useCallback(async (filterOptions: FilterOptions) => {
+  const getMyRequests = useCallback(async (filterOptions: FilterOptions, isAdd?: boolean) => {
     try {
       setIsLoading(true);
       setFilters(filterOptions);
-      //deal with sort skip limit
+      console.log(filterOptions);
       const filterString = new URLSearchParams(filterOptions).toString();
       console.log(filterString);
       const response = await api.get(`${url}/requests/myRequests?${filterString}`);
@@ -69,13 +87,20 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
               type: request.type,
               details: request.details || "",
               id: request._id,
-              status:request.status,
-              approved: request.approved
+              status: request.status,
+              approved: request.approved,
+              refusalReason:request.refusalReason
             };
           })
         : [];
       console.log(requests);
-      setRequests(requests);
+      if (isAdd) {
+        setRequests((prev) => {
+          return [...prev, ...requests];
+        });
+      } else {
+        setRequests(requests);
+      }
       setIsLoading(false);
       return;
     } catch (error: any) {
@@ -85,8 +110,9 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     }
   }, []);
 
-  const getAllRequests = useCallback(async (filterOptions: FilterOptions) => {
+  const getAllRequests = useCallback(async (filterOptions: FilterOptions, isAdd?: boolean) => {
     try {
+      console.log(filterOptions);
       setIsLoading(true);
       setFilters(filterOptions);
       //deal with sort skip limit
@@ -94,7 +120,6 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       console.log(filterString);
       const response = await api.get(`${url}/requests?${filterString}`);
       if (filterOptions.status === "סגור") {
-
       }
 
       const requests = response.data[0]._id
@@ -106,13 +131,20 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
               type: request.type,
               id: request._id,
               owner: request.owner,
-              status:request.status,
+              status: request.status,
               approved: request.approved
             };
           })
         : [];
-        
-      setRequests(requests);
+
+      console.log(requests);
+      if (isAdd) {
+        setRequests((prev) => {
+          return [...prev, ...requests];
+        });
+      } else {
+        setRequests(requests);
+      }
       setIsLoading(false);
       return;
     } catch (error: any) {
@@ -123,14 +155,13 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
 
   const replyToRequest = async (requestId: string, answer: { approved: boolean; refusalReason?: string }) => {
     try {
-      console.log(answer)
+      console.log(answer);
       const response = await api.patch(`${url}/requests/reply/${requestId}`, answer);
       refreshRequests();
-      console.log(response)
+      console.log(response);
       return { response };
     } catch (error: any) {
       return { error };
-
     }
   };
 
@@ -152,6 +183,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
         getAllRequests,
         replyToRequest,
         getRequest,
+        getExtraRequests,
         isLoading
       }}
     >
