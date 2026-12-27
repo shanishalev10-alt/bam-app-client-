@@ -4,6 +4,8 @@ import api from "../../api/api";
 import { useLocation, useNavigate } from "react-router-dom";
 import LoadingSpinner from "../UI/LoadingSpinner/LoadingSpinner";
 
+const baseUrl = process.env["REACT_APP_SERVER_PATH"];
+
 const ChangePassword = () => {
   const [error, setError] = useState<string | null>(null);
   const [isValid, setIsValid] = useState(true); //change this to false and add validation
@@ -33,7 +35,7 @@ const ChangePassword = () => {
     event.preventDefault();
 
     try {
-      const response = await api.patch(`http://localhost:3001/users/changePassword/${resetToken}`, {
+      const response = await api.patch(`${baseUrl}/users/changePassword/${resetToken}`, {
         newPassword: passwordRef.current?.value
       });
       console.log(response);

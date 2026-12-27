@@ -3,7 +3,7 @@ import api from "../api/api";
 import type { BamRequestInfo, FilterOptions, IRequest } from "../models/types";
 import { useLocation } from "react-router-dom";
 
-const url = "http://localhost:3001";
+const url = process.env["REACT_APP_SERVER_PATH"];
 
 const RequestContext = React.createContext<{
   //this is important, do not delete it

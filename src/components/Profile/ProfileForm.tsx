@@ -4,6 +4,8 @@ import AuthContext from "../../store/auth-context";
 import classes from "./ProfileForm.module.css";
 import api from "../../api/api";
 
+const baseUrl = process.env["REACT_APP_SERVER_PATH"];
+
 const ProfileForm = () => {
   // const [error, setError] = useState(null)
   const [name, setName] = useState("");
@@ -32,8 +34,8 @@ const ProfileForm = () => {
     console.log("submit");
     //add validation
     try {
-      console.log(`http://localhost:3001/users/${authCtx.userInfo?.id}`);
-      const response = await api.patch(`http://localhost:3001/users/${authCtx.userInfo?.id}`, {
+      console.log(`${baseUrl}/users/${authCtx.userInfo?.id}`);
+      const response = await api.patch(`${baseUrl}/users/${authCtx.userInfo?.id}`, {
         email,
         name,
         personalNumber

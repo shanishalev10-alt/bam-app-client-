@@ -8,6 +8,7 @@ import UserProfile from "./components/Profile/UserProfile";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import ChangePasswordPage from "./pages/ChangePasswordPage";
 
+
 function App() {
   const authCtx = useContext(AuthContext);
   const navigate = useNavigate();
@@ -18,6 +19,7 @@ function App() {
       navigate("/auth");
     }
   }, [navigate, authCtx, location.pathname]);
+  console.log(process.env["REACT_APP_SERVER_PATH"], "process")
 
   return (
     <>
@@ -42,7 +44,7 @@ function App() {
               }
             ></Route>
             <Route path="/myRequests" element={<RequestsPage />} />
-            {authCtx.userInfo.isAdmin && <Route path="/allRequests" element={<RequestsPage />} />}
+            {authCtx.userInfo?.isAdmin && <Route path="/allRequests" element={<RequestsPage />} />}
             <Route path="*" element={<Navigate to="/myRequests" replace />}></Route>
           </>
         )}
