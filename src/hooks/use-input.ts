@@ -15,12 +15,19 @@ const useInput = (validationFunc: (value: string) => boolean) => {
     setIsTouched(true);
   };
 
+  const reset = () => {
+    setEnteredValue("")
+    setIsTouched(false)
+  }
+
   return {
     value: enteredValue,
     hasError,
     isValid:valueIsValid,
     valueChangeHandler,
-    valueBlurHandler
+    valueBlurHandler,
+    reset,
+    setEnteredValue,
   };
 };
 

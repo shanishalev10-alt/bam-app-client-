@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import useInput from "../../hooks/use-input";
 import classes from "./ChangePassword.module.css";
 import api from "../../api/api";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -8,35 +9,32 @@ const baseUrl = process.env["REACT_APP_SERVER_PATH"];
 
 const ChangePassword = () => {
   const [error, setError] = useState<string | null>(null);
-  const [isValid, setIsValid] = useState(true); //change this to false and add validation
   const [passwordReseted, setPasswordReseted] = useState(false);
-  const passwordRef = useRef<HTMLInputElement>(null);
-  const passwordConfirmationRef = useRef<HTMLInputElement>(null);
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const resetToken = queryParams.get("resetToken") ?? "";
-  console.log(queryParams.get("resetToken"));
-
+  const {
+    value: password,
+    hasError: passwordHasError,
+    isValid: isPasswordValid,
+    valueChangeHandler: passwordChangeHandler,
+    valueBlurHandler: passwordBlurHandler
+  } = useInput((value: string) => value.trim().length >= 7);
+  const {
+    value: secondPassword,
+    hasError: secondPasswordHasError,
+    isValid: isSecondPasswordValid,
+    valueChangeHandler: secondPasswordChangeHandler,
+    valueBlurHandler: secondPasswordBlurHandler
+  } = useInput((value: string) => value.trim().length >= 7);
   const navigate = useNavigate();
-
-  //   useEffect(() => {
-  //     const password = passwordRef.current?.value;
-  //     const passwordConfirmation = passwordConfirmationRef.current?.value;
-  //     console.log(password === passwordConfirmation);
-
-  //     if (password === passwordConfirmation) {
-  //       setIsValid(true);
-  //     } else {
-  //       setIsValid(false);
-  //     }
-  //   }, [passwordRef.current?.value, passwordConfirmationRef.current?.value]);
 
   const submitHandler = async (event: React.SubmitEvent) => {
     event.preventDefault();
 
     try {
       const response = await api.patch(`${baseUrl}/users/changePassword/${resetToken}`, {
-        newPassword: passwordRef.current?.value
+        newPassword: password
       });
       console.log(response);
       setPasswordReseted(true);
@@ -47,6 +45,8 @@ const ChangePassword = () => {
       setError(error.message);
     }
   };
+
+  const isFormValid = isPasswordValid && isSecondPasswordValid;
 
   return (
     <>
@@ -61,20 +61,56 @@ const ChangePassword = () => {
             <div className={classes.control}>
               <label>
                 ססמה
-                <input type="password" id="password" required ref={passwordRef} />
+                <input
+                  type="password"
+                  id="password"
+                  required
+                  value={password}
+                  onChange={(event) => {
+                    passwordChangeHandler(event);
+                    if (event.target.value === secondPassword) {
+                      setError(null);
+                    }
+                  }}
+                  onBlur={(event) => {
+                    passwordBlurHandler();
+                    if (event.target.value !== secondPassword) {
+                      setError("הססמאות לא תואמות!");
+                    }
+                  }}
+                  className={passwordHasError ? classes.invalid : ""}
+                />
+                {passwordHasError && <p className={classes.error}>ססמה חייבת להיות לפחות 7 תווים</p>}
               </label>
             </div>
             <div className={classes.control}>
               <label>
                 אימות ססמה
-                <input type="password" id="password-confirmation" required ref={passwordConfirmationRef} />
+                <input
+                  type="password"
+                  id="password-confirmation"
+                  required
+                  value={secondPassword}
+                  onChange={(event) => {
+                    secondPasswordChangeHandler(event);
+                    if (password === event.target.value) {
+                      setError(null);
+                    }
+                  }}
+                  onBlur={(event) => {
+                    secondPasswordBlurHandler();
+                    if (password !== event.target.value) {
+                      return setError("הססמאות לא תואמות!");
+                    }
+                  }}
+                  className={secondPasswordHasError ? classes.invalid : ""}
+                />
+                {secondPasswordHasError && <p className={classes.error}>ססמה חייבת להיות לפחות 7 תווים</p>}
               </label>
             </div>
             {error && <p className={classes.error}>{error}</p>}
             <div className={classes.actions}>
-              <button className={!isValid ? classes.disabled : ""} disabled={!isValid}>
-                שנה ססמה
-              </button>
+              <button disabled={!isFormValid}>שנה ססמה</button>
             </div>
           </form>
         </section>

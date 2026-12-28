@@ -48,11 +48,11 @@ const AuthForm: React.FC = () => {
 
   const authCtx = useContext(AuthContext);
 
-  // const isFormValid = isLogin
-  //   ? isEmailValid && isPasswordValid
-  //   : isResetPassword
-  //     ? isEmailValid
-  //     : isEmailValid && isNameValid && isPasswordValid && isPersonalNumberValid;
+  const isFormValid = isLogin
+    ? isEmailValid && isPasswordValid
+    : isResetPassword
+      ? isEmailValid
+      : isEmailValid && isNameValid && isPasswordValid && isPersonalNumberValid;
 
   const switchAuthModeHandler = () => {
     setIsLogin((prevState) => !prevState);
@@ -133,6 +133,7 @@ const AuthForm: React.FC = () => {
                     onChange={nameChangeHandler}
                     onBlur={nameBlurHandler}
                     value={name}
+                    className={nameHasError ? classes.invalid : ""}
                   />
                   {nameHasError && <p className={classes.error}>שם לא יכול להיות ריק.</p>}
                 </label>
@@ -147,8 +148,9 @@ const AuthForm: React.FC = () => {
                     onChange={personalNumberChangeHandler}
                     onBlur={personalNumberBlurHandler}
                     value={personalNumber}
+                    className={personalNumberHasError ? classes.invalid : ""}
                   />
-                  {passwordHasError && <p className={classes.error}>מספר אישי הוא בן 7 ספרות</p>}
+                  {personalNumberHasError && <p className={classes.error}>מספר אישי הוא בן 7 ספרות</p>}
                 </label>
               </div>
             </>
@@ -163,6 +165,7 @@ const AuthForm: React.FC = () => {
                 onChange={emailChangeHandler}
                 onBlur={emailBlurHandler}
                 value={email}
+                className={emailHasError ? classes.invalid : ""}
               />
               {emailHasError && <p className={classes.error}>אימייל חייב להכיל @.</p>}
             </label>
@@ -178,6 +181,7 @@ const AuthForm: React.FC = () => {
                   onChange={passwordChangeHandler}
                   onBlur={passwordBlurHandler}
                   value={password}
+                  className={passwordHasError ? classes.invalid : ""}
                 />
                 {passwordHasError && <p className={classes.error}>ססמה חייבת להיות לפחות 7 תווים</p>}
               </label>

@@ -72,16 +72,13 @@
   color: white;
 }
 
-.action .disabled {
+.action button:disabled:hover,
+.action button:disabled,
+.action button:disabled:active {
   background-color: #ccc;
   color: #000;
   border: 1px solid #000;
-}
-
-.action .disabled:hover {
-  background-color: #ccc;
-  color: #000;
-  border: 1px solid #000;
+  box-shadow: none;
 }
 
 .profile {
@@ -91,4 +88,13 @@
 
 .profile h1 {
   font-size: 5rem;
+}
+
+.error {
+  color: #af1212;
+}
+
+
+.control label .invalid  {
+  border: 2px solid red ;
 }
