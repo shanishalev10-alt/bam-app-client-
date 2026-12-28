@@ -122,5 +122,12 @@
 }
 
 .error {
-  color: red;
+  color: #AF1212;
+}
+
+button:disabled,
+button:disabled:hover,
+button:disabled:active {
+  background-color: #ccc;
+  cursor:not-allowed;
 }

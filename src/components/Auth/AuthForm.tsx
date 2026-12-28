@@ -1,8 +1,9 @@
 import React, { useRef, useState, useContext } from "react";
+import useInput from "../../hooks/use-input";
 import api from "../../api/api";
 import AuthContext from "../../store/auth-context";
 import { useNavigate } from "react-router-dom";
-import LoadingSpinner from "../UI/LoadingSpinner/LoadingSpinner"
+import LoadingSpinner from "../UI/LoadingSpinner/LoadingSpinner";
 
 import classes from "./AuthForm.module.css";
 import coverPic from "../../media/img/cover.webp";
@@ -14,15 +15,44 @@ const AuthForm: React.FC = () => {
   const [isResetPassword, setIsResetPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const {
+    value: name,
+    hasError: nameHasError,
+    isValid: isNameValid,
+    valueChangeHandler: nameChangeHandler,
+    valueBlurHandler: nameBlurHandler
+  } = useInput((value: string) => value.trim() !== "");
+  const {
+    value: personalNumber,
+    hasError: personalNumberHasError,
+    isValid: isPersonalNumberValid,
+    valueChangeHandler: personalNumberChangeHandler,
+    valueBlurHandler: personalNumberBlurHandler
+  } = useInput((value: string) => value.trim().length === 7);
+  const {
+    value: email,
+    hasError: emailHasError,
+    isValid: isEmailValid,
+    valueChangeHandler: emailChangeHandler,
+    valueBlurHandler: emailBlurHandler
+  } = useInput((value: string) => value.includes("@"));
+  const {
+    value: password,
+    hasError: passwordHasError,
+    isValid: isPasswordValid,
+    valueChangeHandler: passwordChangeHandler,
+    valueBlurHandler: passwordBlurHandler
+  } = useInput((value: string) => value.trim().length >= 7);
 
   const navigate = useNavigate();
 
   const authCtx = useContext(AuthContext);
 
-  const passwordRef = useRef<HTMLInputElement>(null);
-  const emailRef = useRef<HTMLInputElement>(null);
-  const personalNumberRef = useRef<HTMLInputElement>(null);
-  const nameRef = useRef<HTMLInputElement>(null);
+  // const isFormValid = isLogin
+  //   ? isEmailValid && isPasswordValid
+  //   : isResetPassword
+  //     ? isEmailValid
+  //     : isEmailValid && isNameValid && isPasswordValid && isPersonalNumberValid;
 
   const switchAuthModeHandler = () => {
     setIsLogin((prevState) => !prevState);
@@ -32,12 +62,6 @@ const AuthForm: React.FC = () => {
 
   const submitHandler = async (event: React.SubmitEvent) => {
     event.preventDefault();
-    const email = emailRef.current ? emailRef.current.value : "";
-    const password = passwordRef.current ? passwordRef.current.value : "";
-    const name = nameRef.current ? nameRef.current.value : "";
-    const personalNumber = personalNumberRef.current ? personalNumberRef.current.value : "";
-
-    //add validation
 
     setIsLoading(true);
     let url: string;
@@ -83,7 +107,7 @@ const AuthForm: React.FC = () => {
   const sendResetLinkHandler = async () => {
     try {
       //add validation
-      await api.post(`${baseUrl}/users/resetPasswordLink/${emailRef.current?.value}`);
+      await api.post(`${baseUrl}/users/resetPasswordLink/${email}`);
       navigate("/resetPassword");
     } catch (error: any) {
       console.log(error);
@@ -94,7 +118,7 @@ const AuthForm: React.FC = () => {
     <div className={classes["auth-page"]}>
       <img src={coverPic} alt="cover" />
       <section className={classes.auth}>
-      <h1>ברוכים הבאים למערכת הפניות של מדור בם</h1>
+        <h1>ברוכים הבאים למערכת הפניות של מדור בם</h1>
         <form onSubmit={submitHandler}>
           <h2>{isLogin ? "התחברות" : isResetPassword ? "שחזור ססמה" : "הרשמה"}</h2>
           {!isLogin && !isResetPassword && (
@@ -102,13 +126,29 @@ const AuthForm: React.FC = () => {
               <div className={classes.control}>
                 <label htmlFor="name">
                   שם
-                  <input type="name" id="name" required ref={nameRef} />
+                  <input
+                    type="name"
+                    id="name"
+                    required
+                    onChange={nameChangeHandler}
+                    onBlur={nameBlurHandler}
+                    value={name}
+                  />
+                  {nameHasError && <p className={classes.error}>שם לא יכול להיות ריק.</p>}
                 </label>
               </div>
               <div className={classes.control}>
                 <label htmlFor="personalNumber">
                   מספר אישי
-                  <input type="number" id="personalNumber" required ref={personalNumberRef} />
+                  <input
+                    type="number"
+                    id="personalNumber"
+                    required
+                    onChange={personalNumberChangeHandler}
+                    onBlur={personalNumberBlurHandler}
+                    value={personalNumber}
+                  />
+                  {passwordHasError && <p className={classes.error}>מספר אישי הוא בן 7 ספרות</p>}
                 </label>
               </div>
             </>
@@ -116,14 +156,30 @@ const AuthForm: React.FC = () => {
           <div className={classes.control}>
             <label htmlFor="email">
               אימייל
-              <input type="email" id="email" required ref={emailRef} />
+              <input
+                type="email"
+                id="email"
+                required
+                onChange={emailChangeHandler}
+                onBlur={emailBlurHandler}
+                value={email}
+              />
+              {emailHasError && <p className={classes.error}>אימייל חייב להכיל @.</p>}
             </label>
           </div>
           <div className={classes.control}>
             {!isResetPassword && (
               <label htmlFor="password">
                 ססמה
-                <input type="password" id="password" required ref={passwordRef} />
+                <input
+                  type="password"
+                  id="password"
+                  required
+                  onChange={passwordChangeHandler}
+                  onBlur={passwordBlurHandler}
+                  value={password}
+                />
+                {passwordHasError && <p className={classes.error}>ססמה חייבת להיות לפחות 7 תווים</p>}
               </label>
             )}
             {isLogin && !isResetPassword && (
@@ -134,13 +190,13 @@ const AuthForm: React.FC = () => {
           </div>
           <div className={classes.actions}>
             {isResetPassword ? (
-              <button type="button" onClick={sendResetLinkHandler}>
+              <button type="button" onClick={sendResetLinkHandler} disabled={!isFormValid}>
                 איפוס ססמה
               </button>
             ) : (
-              !isLoading && <button>{isLogin ? "התחבר" : "צור חשבון"}</button>
+              !isLoading && <button disabled={!isFormValid}>{isLogin ? "התחבר" : "צור חשבון"}</button>
             )}
-            {isLoading && <LoadingSpinner/>}
+            {isLoading && <LoadingSpinner />}
             {!isResetPassword && (
               <button type="button" className={classes.toggle} onClick={switchAuthModeHandler}>
                 {error && <p className={classes.error}>{error}</p>}
