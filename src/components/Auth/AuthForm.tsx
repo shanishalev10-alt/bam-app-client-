@@ -81,6 +81,7 @@ const AuthForm: React.FC = () => {
     try {
       const response = await api.post(url, userInfo);
 
+      console.log(response.data);
       authCtx.login(response.data.token, response.data.expirationDate, {
         id: response.data.user._id,
         name: response.data.user.name,
@@ -89,7 +90,16 @@ const AuthForm: React.FC = () => {
         isAdmin: response.data.user.isAdmin || false
       });
     } catch (error: any) {
-      setError(error.message);
+      console.log(error.response.data);
+      setIsLoading(false);
+      if (error.response) {
+        if (error.response.data.error.includes("duplicate key")) {
+          return setError("שימו לב שכל אימייל ומא הינם יחודיים");
+        }
+        return setError("אחד או יותר מהנתונים שגוי.");
+
+      }
+      return setError(error.message);
     }
 
     setIsLoading(false);

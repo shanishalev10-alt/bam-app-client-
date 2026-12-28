@@ -7,6 +7,7 @@ import api from "../../api/api";
 const baseUrl = process.env["REACT_APP_SERVER_PATH"];
 
 const ProfileForm = () => {
+  const [error, setError] = useState("");
   const {
     value: name,
     hasError: nameHasError,
@@ -41,7 +42,7 @@ const ProfileForm = () => {
       personalNumber !== authCtx.userInfo?.personalNumber
     );
   }, [authCtx.userInfo, name, email, personalNumber]);
-  console.log(hasChanged, "hasChanged")
+  console.log(hasChanged, "hasChanged");
 
   useEffect(() => {
     setEmail(authCtx.userInfo?.email || "");
@@ -51,7 +52,7 @@ const ProfileForm = () => {
 
   const submitHandler = async (event: React.SubmitEvent) => {
     event.preventDefault();
-    
+
     try {
       console.log(`${baseUrl}/users/${authCtx.userInfo?.id}`);
       const response = await api.patch(`${baseUrl}/users/${authCtx.userInfo?.id}`, {
@@ -68,10 +69,11 @@ const ProfileForm = () => {
       });
     } catch (error: any) {
       console.log(error);
+      setError(error.message);
     }
   };
 
-  const isFormValid = isEmailValid && isNameValid && isPersonalNumberValid
+  const isFormValid = isEmailValid && isNameValid && isPersonalNumberValid;
 
   return (
     <form className={classes.form} onSubmit={submitHandler}>
@@ -117,6 +119,7 @@ const ProfileForm = () => {
           {emailHasError && <p className={classes.error}>אימייל חייב להכיל @.</p>}
         </label>
       </div>
+      {error && <p className={classes.error}>{error}</p>}
       <div className={classes.action}>
         <button disabled={!isFormValid || !hasChanged}>שמור שינויים</button>
       </div>

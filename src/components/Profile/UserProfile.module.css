@@ -6,3 +6,18 @@
 .profile h1 {
   font-size: 5rem;
 }
+
+.back {
+  display: flex;
+  align-content: center;
+  gap: 1px;
+  padding: 10px;
+}
+
+.back img {
+  width: 1rem;
+}
+
+.back p {
+  margin: 0;
+}

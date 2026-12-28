@@ -66,7 +66,7 @@
 
 .control input {
   font: inherit;
-  background-color: #f1e1fc;
+  background-color: #E2EAD1;
   color: black;
   border-radius: 4px;
   border: 1px solid white;
@@ -108,7 +108,7 @@
 }
 
 .reset {
-  color: #af1212;
+  color: #374936;
   font-weight: 700;
   align-self: center;
   margin: 0;
