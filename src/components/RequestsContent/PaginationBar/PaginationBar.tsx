@@ -1,0 +1,57 @@
+import { type FC, useContext } from "react";
+import RequestContext from "../../../store/request-context";
+import classes from "./PaginationBar.module.css";
+import backPic from "../../../media/img/arrow.png";
+import forwordPic from "../../../media/img/arrow-back.png";
+import { FilterOptions } from "../../../models/types";
+
+const PaginationBar: FC<{ filters: FilterOptions; setFilters: (newFilters: FilterOptions) => void }> = ({
+  filters,
+  setFilters
+}) => {
+  const { docCount } = useContext(RequestContext);
+  const currentPage = (Number(filters.skip) || 0) + 1;
+  const lastPage = Math.ceil(docCount / (filters.limit || 20));
+  const canGoNext = currentPage < lastPage;
+  const canGoBack = currentPage > 1;
+
+  const nextPageHandler = () => {
+    if (canGoNext) {
+      setFilters((prev: FilterOptions) => {
+        return { ...prev, skip: currentPage };
+      });
+    }
+  };
+
+  const prevPageHandler = () => {
+    if (canGoBack) {
+      setFilters((prev) => {
+        return { ...prev, skip: currentPage - 2 };
+      });
+    }
+  };
+
+  return (
+    <section className={classes.bar}>
+      <fieldset>
+        <img
+          src={backPic}
+          alt="next"
+          onClick={nextPageHandler}
+          className={canGoNext ? "" : classes.disabled}
+        />
+        <span>
+          {currentPage}/{lastPage}
+        </span>
+        <img
+          src={forwordPic}
+          alt="previous"
+          className={`${classes.previous} ${canGoBack ? "" : classes.disabled}`}
+          onClick={prevPageHandler}
+        />
+      </fieldset>
+    </section>
+  );
+};
+
+export default PaginationBar;

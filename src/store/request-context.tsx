@@ -8,6 +8,7 @@ const url = process.env["REACT_APP_SERVER_PATH"];
 const RequestContext = React.createContext<{
   //this is important, do not delete it
   requests: IRequest[];
+  docCount:number
   createRequest: (requestData: BamRequestInfo) => Promise<any>;
   getMyRequests: (filterOptions: FilterOptions) => Promise<any>;
   getAllRequests: (filterOptions: FilterOptions) => Promise<any>;
@@ -17,6 +18,7 @@ const RequestContext = React.createContext<{
   isLoading: boolean;
 }>({
   requests: [],
+  docCount:0,
   createRequest: async (requestData: BamRequestInfo) => {},
   getMyRequests: async (filterOptions: FilterOptions) => {},
   getAllRequests: async (filterOptions: FilterOptions) => {},
@@ -35,6 +37,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     limit: 20,
     skip: 0
   });
+  const [docNumber, setDocNumber] = useState<number>(0)
   const location = useLocation();
 
   const refreshRequests = () => {
@@ -73,13 +76,13 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     try {
       setIsLoading(true);
       setFilters(filterOptions);
-      console.log(filterOptions);
+      // console.log(filterOptions);
       const filterString = new URLSearchParams(filterOptions).toString();
-      console.log(filterString);
+      // console.log(filterString);
       const response = await api.get(`${url}/requests/myRequests?${filterString}`);
       console.log(response.data);
-      const requests = response.data[0]._id
-        ? response.data.map((request: any) => {
+      const requests = response.data.requests 
+        ? response.data.requests.map((request: any) => {
             const date = new Date(request.date);
             const dateString = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
             return {
@@ -93,7 +96,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
             };
           })
         : [];
-      console.log(requests);
+      // console.log(requests);
       if (isAdd) {
         setRequests((prev) => {
           return [...prev, ...requests];
@@ -101,6 +104,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       } else {
         setRequests(requests);
       }
+      setDocNumber(response.data.docCount)
       setIsLoading(false);
       return;
     } catch (error: any) {
@@ -112,18 +116,18 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
 
   const getAllRequests = useCallback(async (filterOptions: FilterOptions, isAdd?: boolean) => {
     try {
-      console.log(filterOptions);
+      // console.log(filterOptions);
       setIsLoading(true);
       setFilters(filterOptions);
       //deal with sort skip limit
       const filterString = new URLSearchParams(filterOptions).toString();
-      console.log(filterString);
+      // console.log(filterString);
       const response = await api.get(`${url}/requests?${filterString}`);
       if (filterOptions.status === "סגור") {
       }
 
-      const requests = response.data[0]._id
-        ? response.data.map((request: any) => {
+      const requests = response.data.requests
+        ? response.data.requests.map((request: any) => {
             const date = new Date(request.date);
             const dateString = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
             return {
@@ -137,7 +141,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
           })
         : [];
 
-      console.log(requests);
+      // console.log(requests);
       if (isAdd) {
         setRequests((prev) => {
           return [...prev, ...requests];
@@ -145,6 +149,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       } else {
         setRequests(requests);
       }
+      setDocNumber(response.data.docCount)
       setIsLoading(false);
       return;
     } catch (error: any) {
@@ -178,6 +183,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     <RequestContext.Provider
       value={{
         requests,
+        docCount:docNumber,
         createRequest,
         getMyRequests,
         getAllRequests,

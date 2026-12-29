@@ -1,11 +1,10 @@
-import { FC, useContext, useEffect } from "react";
+import { FC, useContext } from "react";
 import BamRequest from "./BamRequest/BamRequest";
 import LoadingSpinner from "../../UI/LoadingSpinner/LoadingSpinner";
 import classes from "./BamRequestsList.module.css";
 import RequestContext from "../../../store/request-context";
 import { useLocation } from "react-router-dom";
 import { FilterOptions } from "../../../models/types";
-import Button from "../../UI/Button/Button";
 
 const BamRequestList: FC<{ filters: FilterOptions }> = (props) => {
   const location = useLocation();
@@ -13,7 +12,6 @@ const BamRequestList: FC<{ filters: FilterOptions }> = (props) => {
   const isHistory = props.filters.status === "סגור";
   const { requests, isLoading } = useContext(RequestContext);
 
-  console.log(requests);
 
   let requestElements = requests.map((request, index) => (
     <BamRequest

@@ -19,7 +19,6 @@ function App() {
       navigate("/auth");
     }
   }, [navigate, authCtx, location.pathname]);
-  console.log(process.env["REACT_APP_SERVER_PATH"], "process")
 
   return (
     <>

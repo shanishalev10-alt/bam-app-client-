@@ -72,17 +72,14 @@ export const AuthContextProvider: React.FC<{ children: ReactNode }> = ({ childre
 
   const logInHandler = (token: string, expirationTime: string, userInfo: StoredUserInfo) => {
     setToken(token);
-    console.log(userInfo);
     setUserInfo(userInfo);
     localStorage.setItem("userInfo", JSON.stringify(userInfo));
     localStorage.setItem("token", token);
     localStorage.setItem("expirationTime", expirationTime);
-    console.log(localStorage.getItem("expirationTime"));
 
     const remainingDuration: number = calculateRemainingTime(expirationTime);
 
     logoutTimer = setTimeout(logoutHandler, remainingDuration);
-    console.log(remainingDuration);
     
   };
 
@@ -92,9 +89,7 @@ export const AuthContextProvider: React.FC<{ children: ReactNode }> = ({ childre
   }
 
   useEffect(() => {
-    console.log(tokenData);
     if (tokenData) {
-      console.log(tokenData.duration);
       logoutTimer = setTimeout(logoutHandler, tokenData.duration);
     }
   }, [tokenData, logoutHandler]);

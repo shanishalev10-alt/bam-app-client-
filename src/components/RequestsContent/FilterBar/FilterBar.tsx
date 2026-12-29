@@ -48,7 +48,6 @@ const FilterBar: FC<{ onSetFilters: (filterOptions: FilterOptions) => void }> = 
       }
       setStatus(event.target.value);
     }
-    console.log(event.target.value);
   };
 
   const approvedChangeHandler = (event: React.ChangeEvent<HTMLSelectElement>) => {
@@ -60,7 +59,6 @@ const FilterBar: FC<{ onSetFilters: (filterOptions: FilterOptions) => void }> = 
   };
 
   const typeChangeHandler = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    console.log(event.target.value);
     if (event.target.value === "all") {
       setType(undefined);
     } else {
@@ -88,12 +86,12 @@ const FilterBar: FC<{ onSetFilters: (filterOptions: FilterOptions) => void }> = 
       type,
       owner: ownerNumber,
       startDate,
-      endDate, //handle date,
+      endDate, 
       approved
     };
     Object.keys(filters).forEach((key) => filters[key] === undefined && delete filters[key]);
     props.onSetFilters((prevFilters) => {
-      return { ...prevFilters, ...filters };
+      return { ...prevFilters, ...filters, skip:0 };
     });
   }, [sortBy, status, type, ownerNumber, startDate, endDate, approved]);
 

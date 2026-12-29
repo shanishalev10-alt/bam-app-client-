@@ -40,9 +40,7 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
       } else {
         replyToRequest(props.id, { approved: false });
       }
-      console.log("denied");
     } else {
-      console.log("approved");
       replyToRequest(props.id, { approved: true });
     }
   };

@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import {  useContext, useEffect, useState } from "react";
 import BamRequestList from "./BamRequestList.tsx/BamRequestList";
 import RequestForm from "./RequestForm";
 import Button from "../UI/Button/Button";
@@ -7,6 +7,7 @@ import FilterBar from "./FilterBar/FilterBar";
 import { FilterOptions } from "../../models/types";
 import { useLocation } from "react-router-dom";
 import RequestContext from "../../store/request-context";
+import PaginationBar from "./PaginationBar/PaginationBar";
 
 const RequestContent = () => {
   const [isAddRequest, setIsAddRequest] = useState(false);
@@ -17,7 +18,7 @@ const RequestContent = () => {
     skip: 0
   });
   const location = useLocation();
-  const { getAllRequests, getMyRequests, getExtraRequests, requests } = useContext(RequestContext);
+  const { getAllRequests, getMyRequests } = useContext(RequestContext);
 
   useEffect(() => {
     if (location.pathname === "/allRequests") {
@@ -26,6 +27,10 @@ const RequestContent = () => {
       getMyRequests(filters || {});
     }
   }, [location, getAllRequests, getMyRequests, filters]);
+
+  useEffect(() => {
+    setFilters(prev=> {return {...prev, skip:0}})
+  }, [location]);
 
   return (
     <section className={classes["requests-page"]}>
@@ -47,9 +52,8 @@ const RequestContent = () => {
         ))}
 
       <FilterBar onSetFilters={setFilters} />
+      <PaginationBar filters={filters} setFilters={setFilters} />
       <BamRequestList filters={filters} />
-      
-      {requests.length >= 20 && <Button onClick={getExtraRequests}>טען עוד</Button>}
     </section>
   );
 };
