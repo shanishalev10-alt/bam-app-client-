@@ -1,11 +1,13 @@
 import { useLocation } from "react-router-dom";
 import classes from "./FilterBar.module.css";
-import React, { FC, useEffect, useState, useRef } from "react";
+import React, { FC, useEffect, useState, useRef, type Dispatch, type SetStateAction } from "react";
 import { FilterOptions } from "../../../models/types";
 import DateRangePicker from "daterangepicker";
 import "daterangepicker/daterangepicker.css";
 
-const FilterBar: FC<{ onSetFilters: (filterOptions: FilterOptions) => void }> = (props) => {
+const FilterBar: FC<{
+  onSetFilters: Dispatch<SetStateAction<FilterOptions>>;
+}> = (props) => {
   const location = useLocation();
   const isAllRequests = location.pathname === "/allRequests";
   const [status, setStatus] = useState<string | undefined>("פתוח");
@@ -86,12 +88,12 @@ const FilterBar: FC<{ onSetFilters: (filterOptions: FilterOptions) => void }> = 
       type,
       owner: ownerNumber,
       startDate,
-      endDate, 
+      endDate,
       approved
     };
     Object.keys(filters).forEach((key) => filters[key] === undefined && delete filters[key]);
     props.onSetFilters((prevFilters) => {
-      return { ...prevFilters, ...filters, skip:0 };
+      return { ...prevFilters, ...filters, skip: 0 };
     });
   }, [sortBy, status, type, ownerNumber, startDate, endDate, approved]);
 

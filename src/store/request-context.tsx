@@ -8,7 +8,7 @@ const url = process.env["REACT_APP_SERVER_PATH"];
 const RequestContext = React.createContext<{
   //this is important, do not delete it
   requests: IRequest[];
-  docCount:number
+  docCount: number;
   createRequest: (requestData: BamRequestInfo) => Promise<any>;
   getMyRequests: (filterOptions: FilterOptions) => Promise<any>;
   getAllRequests: (filterOptions: FilterOptions) => Promise<any>;
@@ -18,7 +18,7 @@ const RequestContext = React.createContext<{
   isLoading: boolean;
 }>({
   requests: [],
-  docCount:0,
+  docCount: 0,
   createRequest: async (requestData: BamRequestInfo) => {},
   getMyRequests: async (filterOptions: FilterOptions) => {},
   getAllRequests: async (filterOptions: FilterOptions) => {},
@@ -37,7 +37,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     limit: 20,
     skip: 0
   });
-  const [docNumber, setDocNumber] = useState<number>(0)
+  const [docNumber, setDocNumber] = useState<number>(0);
   const location = useLocation();
 
   const refreshRequests = () => {
@@ -54,7 +54,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     } else {
       getAllRequests({ ...filters, skip: filters.skip || 0 + 1 }, true);
     }
-    setFilters((prev:FilterOptions) => {
+    setFilters((prev: FilterOptions) => {
       return { ...prev, skip: (prev.skip || 0) + 1 };
     });
   };
@@ -77,11 +77,13 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       setIsLoading(true);
       setFilters(filterOptions);
       // console.log(filterOptions);
+      const params = new URLSearchParams(filterOptions);
+      console.log(params.toString())
       const filterString = new URLSearchParams(filterOptions).toString();
       // console.log(filterString);
       const response = await api.get(`${url}/requests/myRequests?${filterString}`);
       console.log(response.data);
-      const requests = response.data.requests 
+      const requests = response.data.requests
         ? response.data.requests.map((request: any) => {
             const date = new Date(request.date);
             const dateString = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
@@ -92,7 +94,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
               id: request._id,
               status: request.status,
               approved: request.approved,
-              refusalReason:request.refusalReason
+              refusalReason: request.refusalReason
             };
           })
         : [];
@@ -104,7 +106,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       } else {
         setRequests(requests);
       }
-      setDocNumber(response.data.docCount)
+      setDocNumber(response.data.docCount);
       setIsLoading(false);
       return;
     } catch (error: any) {
@@ -149,7 +151,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       } else {
         setRequests(requests);
       }
-      setDocNumber(response.data.docCount)
+      setDocNumber(response.data.docCount);
       setIsLoading(false);
       return;
     } catch (error: any) {
@@ -183,7 +185,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     <RequestContext.Provider
       value={{
         requests,
-        docCount:docNumber,
+        docCount: docNumber,
         createRequest,
         getMyRequests,
         getAllRequests,

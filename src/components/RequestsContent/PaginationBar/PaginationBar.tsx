@@ -1,11 +1,11 @@
-import { type FC, useContext } from "react";
+import { type Dispatch, type FC, type SetStateAction, useContext } from "react";
 import RequestContext from "../../../store/request-context";
 import classes from "./PaginationBar.module.css";
 import backPic from "../../../media/img/arrow.png";
 import forwordPic from "../../../media/img/arrow-back.png";
-import { FilterOptions } from "../../../models/types";
+import type { FilterOptions } from "../../../models/types";
 
-const PaginationBar: FC<{ filters: FilterOptions; setFilters: (newFilters: FilterOptions) => void }> = ({
+const PaginationBar: FC<{ filters: FilterOptions; setFilters:Dispatch<SetStateAction<FilterOptions>> }> = ({
   filters,
   setFilters
 }) => {

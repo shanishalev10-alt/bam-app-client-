@@ -8,14 +8,14 @@ const AuthContext = React.createContext<{
   isLoggedIn: boolean;
   login: (token: string, expirationTime: string, userInfo: StoredUserInfo) => void;
   logout: () => void;
-  userInfo: StoredUserInfo | undefined |null;
-  resetUserInfo: (userInfo: StoredUserInfo) => void
+  userInfo: StoredUserInfo | undefined | null;
+  resetUserInfo: (userInfo: StoredUserInfo) => void;
 }>({
   token: "",
   isLoggedIn: false,
   login: (token, expirationTime) => {},
   logout: () => {},
-  userInfo: { id: "",name: "", email: "", personalNumber: "", isAdmin:false },
+  userInfo: { id: "", name: "", email: "", personalNumber: "", isAdmin: false },
   resetUserInfo: (userInfo: StoredUserInfo) => {}
 });
 
@@ -31,8 +31,7 @@ const calculateRemainingTime = (expirationTime: string) => {
 const retrieveStoredToken = () => {
   const storedToken: string | null = localStorage.getItem("token");
   const storedExpiration: string | null = localStorage.getItem("expirationTime");
-  const userInfo: StoredUserInfo | null = JSON.parse(localStorage.getItem("userInfo"));
-  // console.log(userInfo);
+  const userInfo: StoredUserInfo | null = JSON.parse(localStorage.getItem("userInfo") || "");
 
   const remainingTime: number = calculateRemainingTime(storedExpiration || "");
 
@@ -47,7 +46,7 @@ const retrieveStoredToken = () => {
 
 export const AuthContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const tokenData = retrieveStoredToken();
-  
+
   let initialToken;
   let initialUserInfo;
   if (tokenData) {
@@ -80,13 +79,12 @@ export const AuthContextProvider: React.FC<{ children: ReactNode }> = ({ childre
     const remainingDuration: number = calculateRemainingTime(expirationTime);
 
     logoutTimer = setTimeout(logoutHandler, remainingDuration);
-    
   };
 
-  const resetUserInfo = (userInfo:StoredUserInfo) => {
-    setUserInfo(userInfo)
+  const resetUserInfo = (userInfo: StoredUserInfo) => {
+    setUserInfo(userInfo);
     localStorage.setItem("userInfo", JSON.stringify(userInfo));
-  }
+  };
 
   useEffect(() => {
     if (tokenData) {
