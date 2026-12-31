@@ -18,7 +18,6 @@ const RequestForm: React.FC<{ onCloseForm: () => void }> = (props) => {
   });
 
   const onSubmit = (data: any) => {
-    console.log(data);
     requestCtx.createRequest(data);
     formRef.current?.reset();
     props.onCloseForm();

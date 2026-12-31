@@ -6,7 +6,6 @@ import { useLocation } from "react-router-dom";
 const url = process.env["REACT_APP_SERVER_PATH"];
 
 const RequestContext = React.createContext<{
-  //this is important, do not delete it
   requests: IRequest[];
   docCount: number;
   createRequest: (requestData: BamRequestInfo) => Promise<any>;
@@ -76,13 +75,8 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     try {
       setIsLoading(true);
       setFilters(filterOptions);
-      // console.log(filterOptions);
-      const params = new URLSearchParams(filterOptions);
-      console.log(params.toString())
-      const filterString = new URLSearchParams(filterOptions).toString();
-      // console.log(filterString);
+      const filterString = new URLSearchParams(filterOptions as URLSearchParams).toString();
       const response = await api.get(`${url}/requests/myRequests?${filterString}`);
-      console.log(response.data);
       const requests = response.data.requests
         ? response.data.requests.map((request: any) => {
             const date = new Date(request.date);
@@ -98,7 +92,6 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
             };
           })
         : [];
-      // console.log(requests);
       if (isAdd) {
         setRequests((prev) => {
           return [...prev, ...requests];
@@ -110,7 +103,6 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       setIsLoading(false);
       return;
     } catch (error: any) {
-      console.log(error);
       setIsLoading(false);
       return { error };
     }
@@ -118,12 +110,9 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
 
   const getAllRequests = useCallback(async (filterOptions: FilterOptions, isAdd?: boolean) => {
     try {
-      // console.log(filterOptions);
       setIsLoading(true);
       setFilters(filterOptions);
-      //deal with sort skip limit
-      const filterString = new URLSearchParams(filterOptions).toString();
-      // console.log(filterString);
+      const filterString = new URLSearchParams(filterOptions as URLSearchParams).toString();
       const response = await api.get(`${url}/requests?${filterString}`);
       if (filterOptions.status === "סגור") {
       }
@@ -143,7 +132,6 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
           })
         : [];
 
-      // console.log(requests);
       if (isAdd) {
         setRequests((prev) => {
           return [...prev, ...requests];
@@ -162,10 +150,8 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
 
   const replyToRequest = async (requestId: string, answer: { approved: boolean; refusalReason?: string }) => {
     try {
-      console.log(answer);
       const response = await api.patch(`${url}/requests/reply/${requestId}`, answer);
       refreshRequests();
-      console.log(response);
       return { response };
     } catch (error: any) {
       return { error };

@@ -36,7 +36,6 @@ const ChangePassword = () => {
       const response = await api.patch(`${baseUrl}/users/changePassword/${resetToken}`, {
         newPassword: password
       });
-      console.log(response);
       setPasswordReseted(true);
       setTimeout(() => {
         navigate("auth");

@@ -77,11 +77,8 @@ const AuthForm: React.FC = () => {
       url = `${baseUrl}/users`;
     }
 
-    //use axios
     try {
       const response = await api.post(url, userInfo);
-
-      console.log(response.data);
       authCtx.login(response.data.token, response.data.expirationDate, {
         id: response.data.user._id,
         name: response.data.user.name,
@@ -90,7 +87,6 @@ const AuthForm: React.FC = () => {
         isAdmin: response.data.user.isAdmin || false
       });
     } catch (error: any) {
-      console.log(error.response.data);
       setIsLoading(false);
       if (error.response) {
         if (error.response.data.error.includes("duplicate key")) {
@@ -103,9 +99,6 @@ const AuthForm: React.FC = () => {
     }
 
     setIsLoading(false);
-    if (!authCtx.isLoggedIn) {
-      console.log("this is why");
-    }
     navigate("/myRequests", { replace: true });
   };
 
@@ -116,11 +109,10 @@ const AuthForm: React.FC = () => {
 
   const sendResetLinkHandler = async () => {
     try {
-      //add validation
       await api.post(`${baseUrl}/users/resetPasswordLink/${email}`);
       navigate("/resetPassword");
     } catch (error: any) {
-      console.log(error);
+      setError(error.message)
     }
   };
 

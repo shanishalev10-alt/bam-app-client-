@@ -16,7 +16,6 @@ const MainNavigation = () => {
       await api.post(`${baseUrl}/users/logout`);
       authCtx.logout();
     } catch (error: any) {
-      console.log(error);
     }
   };
 

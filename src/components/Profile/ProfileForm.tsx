@@ -42,7 +42,6 @@ const ProfileForm = () => {
       personalNumber !== authCtx.userInfo?.personalNumber
     );
   }, [authCtx.userInfo, name, email, personalNumber]);
-  console.log(hasChanged, "hasChanged");
 
   useEffect(() => {
     setEmail(authCtx.userInfo?.email || "");
@@ -54,7 +53,6 @@ const ProfileForm = () => {
     event.preventDefault();
 
     try {
-      console.log(`${baseUrl}/users/${authCtx.userInfo?.id}`);
       const response = await api.patch(`${baseUrl}/users/${authCtx.userInfo?.id}`, {
         email,
         name,
@@ -68,7 +66,6 @@ const ProfileForm = () => {
         isAdmin: response.data.isAdmin ?? false
       });
     } catch (error: any) {
-      console.log(error);
       setError(error.message);
     }
   };

@@ -26,7 +26,6 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
       setError(error);
     }
 
-    console.log(request, error);
   }, [getRequest]);
 
   useEffect(() => {
