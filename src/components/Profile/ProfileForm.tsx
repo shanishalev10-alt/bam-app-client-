@@ -4,7 +4,7 @@ import AuthContext from "../../store/auth-context";
 import classes from "./ProfileForm.module.css";
 import api from "../../api/api";
 
-const baseUrl = process.env["REACT_APP_SERVER_PATH"];
+const BASE_URL = process.env["REACT_APP_SERVER_PATH"];
 
 const ProfileForm = () => {
   const [error, setError] = useState("");
@@ -53,7 +53,7 @@ const ProfileForm = () => {
     event.preventDefault();
 
     try {
-      const response = await api.patch(`${baseUrl}/users/${authCtx.userInfo?.id}`, {
+      const response = await api.patch(`${BASE_URL}/users/${authCtx.userInfo?.id}`, {
         email,
         name,
         personalNumber

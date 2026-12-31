@@ -4,6 +4,7 @@ import type { BamRequestInfo, FilterOptions, IRequest } from "../models/types";
 import { useLocation } from "react-router-dom";
 
 const url = process.env["REACT_APP_SERVER_PATH"];
+const DOC_LIMIT = 50
 
 const RequestContext = React.createContext<{
   requests: IRequest[];
@@ -33,7 +34,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
   const [filters, setFilters] = useState<FilterOptions>({
     sortBy: "desc",
     status: "פתוח",
-    limit: 20,
+    limit: DOC_LIMIT,
     skip: 0
   });
   const [docNumber, setDocNumber] = useState<number>(0);
@@ -69,7 +70,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
     }
   };
 
-  
+
 
   const getMyRequests = useCallback(async (filterOptions: FilterOptions, isAdd?: boolean) => {
     try {

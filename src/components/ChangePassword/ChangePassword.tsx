@@ -5,7 +5,8 @@ import api from "../../api/api";
 import { useLocation, useNavigate } from "react-router-dom";
 import LoadingSpinner from "../UI/LoadingSpinner/LoadingSpinner";
 
-const baseUrl = process.env["REACT_APP_SERVER_PATH"];
+const BASE_URL = process.env["REACT_APP_SERVER_PATH"];
+const TWO_SECONDS_IN_MIL = 2000
 
 const ChangePassword = () => {
   const [error, setError] = useState<string | null>(null);
@@ -33,13 +34,13 @@ const ChangePassword = () => {
     event.preventDefault();
 
     try {
-      await api.patch(`${baseUrl}/users/changePassword/${resetToken}`, {
+      await api.patch(`${BASE_URL}/users/changePassword/${resetToken}`, {
         newPassword: password
       });
       setPasswordReseted(true);
       setTimeout(() => {
         navigate("auth");
-      }, 2000);
+      }, TWO_SECONDS_IN_MIL);
     } catch (error: any) {
       setError(error.message);
     }

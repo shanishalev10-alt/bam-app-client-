@@ -5,13 +5,15 @@ import backPic from "../../../media/img/arrow.png";
 import forwordPic from "../../../media/img/arrow-back.png";
 import type { FilterOptions } from "../../../models/types";
 
+const DOC_LIMIT = 50
+
 const PaginationBar: FC<{ filters: FilterOptions; setFilters:Dispatch<SetStateAction<FilterOptions>> }> = ({
   filters,
   setFilters
 }) => {
   const { docCount } = useContext(RequestContext);
   const currentPage = (Number(filters.skip) || 0) + 1;
-  const lastPage = Math.ceil(docCount / (filters.limit || 20));
+  const lastPage = Math.ceil(docCount / (filters.limit || DOC_LIMIT));
   const canGoNext = currentPage < lastPage;
   const canGoBack = currentPage > 1;
 

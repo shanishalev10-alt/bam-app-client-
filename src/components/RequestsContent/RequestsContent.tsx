@@ -9,12 +9,14 @@ import { useLocation } from "react-router-dom";
 import RequestContext from "../../store/request-context";
 import PaginationBar from "./PaginationBar/PaginationBar";
 
+const DOC_LIMIT = 50
+
 const RequestContent = () => {
   const [isAddRequest, setIsAddRequest] = useState(false);
   const [filters, setFilters] = useState<FilterOptions>({
     sortBy: "desc",
     status: "פתוח",
-    limit: 20,
+    limit: DOC_LIMIT,
     skip: 0
   });
   const location = useLocation();

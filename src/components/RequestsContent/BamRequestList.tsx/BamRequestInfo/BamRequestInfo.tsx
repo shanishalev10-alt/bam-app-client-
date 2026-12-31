@@ -6,7 +6,7 @@ import Button from "../../../UI/Button/Button";
 import RequestContext from "../../../../store/request-context";
 import LoadingSpinner from "../../../UI/LoadingSpinner/LoadingSpinner";
 import { FilterOptions, IRequestInfo } from "../../../../models/types";
-import exitPic from "../../../../../media/img/cross.png";
+import exitPic from "../../../../media/img/cross.png";
 
 const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: FilterOptions }> = (props) => {
   const [requestInfo, setRequestInfo] = useState<IRequestInfo>();

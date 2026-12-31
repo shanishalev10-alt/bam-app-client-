@@ -6,14 +6,14 @@ import classes from "./MainNavigation.module.css";
 import { useContext } from "react";
 import api from "../../api/api";
 
-const baseUrl = process.env["REACT_APP_SERVER_PATH"];
+const BASE_URL = process.env["REACT_APP_SERVER_PATH"];
 
 const MainNavigation = () => {
   const authCtx = useContext(AuthContext);
 
   const logoutHandler = async () => {
     try {
-      await api.post(`${baseUrl}/users/logout`);
+      await api.post(`${BASE_URL}/users/logout`);
       authCtx.logout();
     } catch (error: any) {
     }

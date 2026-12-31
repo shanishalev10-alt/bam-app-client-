@@ -160,8 +160,8 @@ const FilterBar: FC<{
         )}
         <label>
           <select id="sort" onChange={sortChangeHandler}>
-            <option value="מהחדש לישן">מהחדש לישן</option>
             <option value="מהישן לחדש">מהישן לחדש</option>
+            <option value="מהחדש לישן">מהחדש לישן</option>
           </select>
         </label>
       </div>

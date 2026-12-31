@@ -8,7 +8,7 @@ import LoadingSpinner from "../UI/LoadingSpinner/LoadingSpinner";
 import classes from "./AuthForm.module.css";
 import coverPic from "../../media/img/cover.webp";
 
-const baseUrl = process.env["REACT_APP_SERVER_PATH"];
+const BASE_URL = process.env["REACT_APP_SERVER_PATH"];
 
 const AuthForm: React.FC = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -71,10 +71,10 @@ const AuthForm: React.FC = () => {
 
     if (isLogin) {
       userInfo = { email, password };
-      url = `${baseUrl}/users/login`;
+      url = `${BASE_URL}/users/login`;
     } else {
       userInfo = { name, email, password, personalNumber };
-      url = `${baseUrl}/users`;
+      url = `${BASE_URL}/users`;
     }
 
     try {
@@ -109,7 +109,7 @@ const AuthForm: React.FC = () => {
 
   const sendResetLinkHandler = async () => {
     try {
-      await api.post(`${baseUrl}/users/resetPasswordLink/${email}`);
+      await api.post(`${BASE_URL}/users/resetPasswordLink/${email}`);
       navigate("/resetPassword");
     } catch (error: any) {
       setError(error.message)
