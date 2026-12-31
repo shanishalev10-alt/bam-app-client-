@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import classes from "./BamRequest.module.css";
-import BamRequestInfo from "./BamRequestInfo/BamRequestInfo";
+import BamRequestInfo from "../BamRequestInfo/BamRequestInfo";
 import { FilterOptions } from "../../../../models/types";
 import { useLocation } from "react-router-dom";
 

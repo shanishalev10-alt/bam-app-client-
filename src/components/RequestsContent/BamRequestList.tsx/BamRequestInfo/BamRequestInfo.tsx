@@ -1,11 +1,11 @@
 import classes from "./BamRequestInfo.module.css";
-import PopUp from "../../../../UI/PopUp/PopUp";
+import PopUp from "../../../UI/PopUp/PopUp";
 import { FC, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import Button from "../../../../UI/Button/Button";
-import RequestContext from "../../../../../store/request-context";
-import LoadingSpinner from "../../../../UI/LoadingSpinner/LoadingSpinner";
-import { FilterOptions, IRequestInfo } from "../../../../../models/types";
+import Button from "../../../UI/Button/Button";
+import RequestContext from "../../../../store/request-context";
+import LoadingSpinner from "../../../UI/LoadingSpinner/LoadingSpinner";
+import { FilterOptions, IRequestInfo } from "../../../../models/types";
 import exitPic from "../../../../../media/img/cross.png";
 
 const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: FilterOptions }> = (props) => {

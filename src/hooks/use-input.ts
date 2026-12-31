@@ -1,4 +1,4 @@
-import { type ChangeEvent, useState, type FocusEventHandler } from "react";
+import { type ChangeEvent, useState } from "react";
 
 const useInput = (validationFunc: (value: string) => boolean) => {
   const [enteredValue, setEnteredValue] = useState("");

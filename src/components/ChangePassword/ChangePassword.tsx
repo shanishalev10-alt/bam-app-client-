@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import useInput from "../../hooks/use-input";
 import classes from "./ChangePassword.module.css";
 import api from "../../api/api";
@@ -33,7 +33,7 @@ const ChangePassword = () => {
     event.preventDefault();
 
     try {
-      const response = await api.patch(`${baseUrl}/users/changePassword/${resetToken}`, {
+      await api.patch(`${baseUrl}/users/changePassword/${resetToken}`, {
         newPassword: password
       });
       setPasswordReseted(true);
