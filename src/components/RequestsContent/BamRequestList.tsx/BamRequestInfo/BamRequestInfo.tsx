@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 import Button from "../../../UI/Button/Button";
 import RequestContext from "../../../../store/request-context";
 import LoadingSpinner from "../../../UI/LoadingSpinner/LoadingSpinner";
-import { FilterOptions, IRequestInfo } from "../../../../models/types";
+import type { FilterOptions, IRequestInfo } from "../../../../models/types";
 import exitPic from "../../../../media/img/cross.png";
 
 const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: FilterOptions }> = (props) => {
@@ -57,11 +57,11 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
     }
   };
 
-  const date = new Date(requestInfo?.date || "");
+  const date = new Date(requestInfo?.request.date || "");
   const dateStr = `${date.getDate()}/${date.getMonth()}/${date.getFullYear()}`;
 
   const status =
-    requestInfo?.status === "סגור" ? `${requestInfo.approved ? "אושרה" : "נדחתה"}` : requestInfo?.status;
+    requestInfo?.request.status === "סגור" ? `${requestInfo.request.approved ? "אושרה" : "נדחתה"}` : requestInfo?.request.status;
 
   return (
     <PopUp onClosePopup={props.onClosePopup}>
@@ -72,7 +72,7 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
           <>
             <div className={classes["row-align"]}>
               <label>
-                סוג: <p>{requestInfo.type}</p>
+                סוג: <p>{requestInfo.request.type}</p>
               </label>
               <label>
                 תאריך: <p>{`${dateStr}`}</p>
@@ -85,11 +85,11 @@ const BamRequestInfo: FC<{ onClosePopup: () => void; id: string; filters: Filter
               </label>
             </div>
             <label>
-              פירוט: <p>{requestInfo.details}</p>
+              פירוט: <p>{requestInfo.request.details}</p>
             </label>
-            {requestInfo.refusalReason && (
+            {requestInfo.request.refusalReason && (
               <label>
-                סיבת הדחייה: <p>{requestInfo.refusalReason}</p>
+                סיבת הדחייה: <p>{requestInfo.request.refusalReason}</p>
               </label>
             )}
             <div className={classes["row-align"]}>

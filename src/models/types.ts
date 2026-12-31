@@ -46,12 +46,14 @@ export interface IRequest {
 }
 
 export interface IRequestInfo {
-  id: string;
-  type: string;
   owner: StoredUserInfo;
-  details?: string;
-  date: Date;
-  status: "פתוח" | "סגור";
-  approved?: boolean;
-  refusalReason?: string;
+  request: {
+    id: string;
+    type: string;
+    details?: string;
+    date: Date;
+    status: "פתוח" | "סגור";
+    approved?: boolean;
+    refusalReason?: string;
+  };
 }

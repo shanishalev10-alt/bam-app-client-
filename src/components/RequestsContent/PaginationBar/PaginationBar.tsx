@@ -13,7 +13,7 @@ const PaginationBar: FC<{ filters: FilterOptions; setFilters:Dispatch<SetStateAc
 }) => {
   const { docCount } = useContext(RequestContext);
   const currentPage = (Number(filters.skip) || 0) + 1;
-  const lastPage = Math.ceil(docCount / (filters.limit || DOC_LIMIT));
+  const lastPage = Math.ceil(docCount / (filters.limit || DOC_LIMIT)) || 1;
   const canGoNext = currentPage < lastPage;
   const canGoBack = currentPage > 1;
 
