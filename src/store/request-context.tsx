@@ -60,9 +60,7 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
 
   const createRequest = async (requestData: BamRequestInfo) => {
     try {
-      setIsLoading(true);
       await api.post(`${url}/requests`, requestData);
-      setIsLoading(false);
       refreshRequests();
       return;
     } catch (error: any) {
@@ -70,6 +68,8 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       return { error };
     }
   };
+
+  
 
   const getMyRequests = useCallback(async (filterOptions: FilterOptions, isAdd?: boolean) => {
     try {
@@ -114,9 +114,6 @@ export const RequestContextProvider: React.FC<{ children: ReactNode }> = ({ chil
       setFilters(filterOptions);
       const filterString = new URLSearchParams(filterOptions as URLSearchParams).toString();
       const response = await api.get(`${url}/requests?${filterString}`);
-      if (filterOptions.status === "סגור") {
-      }
-
       const requests = response.data.requests
         ? response.data.requests.map((request: any) => {
             const date = new Date(request.date);
